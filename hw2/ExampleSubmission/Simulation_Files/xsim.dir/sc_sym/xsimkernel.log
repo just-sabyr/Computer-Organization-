@@ -1,0 +1,7 @@
+Running: xsim.dir/sc_sym/xsimk -runall -simmode gui -wdb sc_sym.wdb -simrunnum 0 -socket 36125
+Design successfully loaded
+Design Loading Memory Usage: 178620 KB (Peak: 178740 KB)
+Design Loading CPU Usage: 1270 ms
+Simulation completed
+Simulation Memory Usage: 260356 KB (Peak: 317888 KB)
+Simulation CPU Usage: 1270 ms

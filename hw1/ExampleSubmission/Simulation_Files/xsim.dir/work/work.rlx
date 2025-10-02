@@ -1,0 +1,22 @@
+0.7
+2020.2
+Nov  8 2024
+22:36:55
+/home/sabyr/Documents/comp_org/hw1/ExampleSubmission/AddressRegisterFile.v,1752731110,verilog,,,,AddressRegisterFile,,,,,,,,
+/home/sabyr/Documents/comp_org/hw1/ExampleSubmission/AddressRegisterFileSimulation.v,1742169394,verilog,,,,AddressRegisterFileSimulation,,,,,,,,
+/home/sabyr/Documents/comp_org/hw1/ExampleSubmission/ArithmeticLogicUnit.v,1753290167,verilog,,,,ArithmeticLogicUnit,,,,,,,,
+/home/sabyr/Documents/comp_org/hw1/ExampleSubmission/ArithmeticLogicUnitSimulation.v,1742169398,verilog,,,,ArithmeticLogicUnitSimulation,,,,,,,,
+/home/sabyr/Documents/comp_org/hw1/ExampleSubmission/ArithmeticLogicUnitSystem.v,1753019760,verilog,,,,ArithmeticLogicUnitSystem,,,,,,,,
+/home/sabyr/Documents/comp_org/hw1/ExampleSubmission/ArithmeticLogicUnitSystemSimulation.v,1742172026,verilog,,,,ArithmeticLogicUnitSystemSimulation,,,,,,,,
+/home/sabyr/Documents/comp_org/hw1/ExampleSubmission/DataRegister.v,1752388805,verilog,,,,DataRegister,,,,,,,,
+/home/sabyr/Documents/comp_org/hw1/ExampleSubmission/DataRegisterSimulation.v,1742272876,verilog,,,,DataRegisterSimulation,,,,,,,,
+/home/sabyr/Documents/comp_org/hw1/ExampleSubmission/Helper.v,1742305276,verilog,,,,CrystalOscillator;FileOperation,,,,,,,,
+/home/sabyr/Documents/comp_org/hw1/ExampleSubmission/InstructionRegister.v,1752334149,verilog,,,,InstructionRegister,,,,,,,,
+/home/sabyr/Documents/comp_org/hw1/ExampleSubmission/InstructionRegisterSimulation.v,1709980322,verilog,,,,InstructionRegisterSimulation,,,,,,,,
+/home/sabyr/Documents/comp_org/hw1/ExampleSubmission/Memory.v,1709980322,verilog,,,,Memory,,,,,,,,
+/home/sabyr/Documents/comp_org/hw1/ExampleSubmission/Register16bit.v,1752220856,verilog,,,,Register16bit,,,,,,,,
+/home/sabyr/Documents/comp_org/hw1/ExampleSubmission/Register16bitSimulation.v,1742169930,verilog,,,,Register16bitSimulation,,,,,,,,
+/home/sabyr/Documents/comp_org/hw1/ExampleSubmission/Register32bit.v,1752221533,verilog,,,,Register32bit,,,,,,,,
+/home/sabyr/Documents/comp_org/hw1/ExampleSubmission/Register32bitSimulation.v,1742275052,verilog,,,,Register32bitSimulation,,,,,,,,
+/home/sabyr/Documents/comp_org/hw1/ExampleSubmission/RegisterFile.v,1752655709,verilog,,,,RegisterFile,,,,,,,,
+/home/sabyr/Documents/comp_org/hw1/ExampleSubmission/RegisterFileSimulation.v,1742305268,verilog,,,,RegisterFileSimulation,,,,,,,,

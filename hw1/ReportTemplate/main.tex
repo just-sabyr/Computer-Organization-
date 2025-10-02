@@ -1,0 +1,807 @@
+\documentclass[pdftex,12pt,a4paper]{article}
+
+
+\usepackage{graphicx}\usepackage[margin=2.5cm]{geometry}
+\usepackage{breakcites}
+\usepackage{indentfirst}
+\usepackage{pgfgantt}
+\usepackage{pdflscape}
+\usepackage{float}
+\usepackage{epsfig}
+\usepackage{epstopdf}
+\usepackage[cmex10]{amsmath}
+\usepackage{stfloats}
+\usepackage{multirow}
+\usepackage{mathtools}
+
+\renewcommand{\refname}{REFERENCES}
+\linespread{1.3}
+\thispagestyle{empty}
+
+\begin{document}
+
+\begin{titlepage}
+\begin{center}
+
+\vspace*{1cm}
+
+\Huge\textbf{ISTANBUL TECHNICAL UNIVERSITY}\\[0.5cm]
+\LARGE\textbf{Computer Engineering Department}\\[2cm]
+
+\Huge\textbf{BLG 222E - Computer Organization}\\[0.5cm]
+\Huge\textbf{Project 1 Report}\\[3cm]
+
+\Large\textbf{CRN:} 30307 \hfill \textbf{Lecturer:} Prof. Kadir Ozlem\\[1.5cm]
+
+\Large\textbf{Group Members}\\[0.5cm]
+\begin{tabular}{rl}
+150220933 & Sabyr Bazarymbetov \\
+150220927 & Flavio Habilaj \\
+\end{tabular}
+
+\vfill
+
+\Large\textbf{Summer 2025}
+
+\end{center}
+\end{titlepage}
+\thispagestyle{empty}
+\addtocontents{toc}{\contentsline {section}{\numberline {}FRONT COVER}{}}
+\addtocontents{toc}{\contentsline {section}{\numberline {}CONTENTS}{}}
+\setcounter{tocdepth}{4}
+\tableofcontents
+\clearpage
+\setcounter{page}{1}
+
+\section{INTRODUCTION [10 points]}
+
+In this project, we designed and implemented multiple register-based modules using Verilog HDL, as required by the BLG 222E Computer Organization course. The project involved four parts: (1) the implementation of 16-bit and 32-bit general-purpose registers with various functionalities, (2) the development of instruction and data registers, a full register file, and address register file, (3) the design of a Arithmetic Logic Unit (ALU) operable in two modes: 32-bit and 64-bit, and (4) the integration of all designed components into a working data path system named ALUSystem. All modules were tested thoroughly using provided simulation files, ensuring correct operation for each input combination. The report details the methodologies used, results obtained, and the challenges faced during development.
+
+\section{MATERIALS AND METHODS [40 points]}
+
+All implementations were coded in Verilog HDL using modules for reusability and clarity. Vivado 2017.4 was used for simulation. All of the devices were synchronized using a clock and the latch updates happen at rise signal of the clock. The architecture designs for registers, multiplexers etc. used were from Morris Mano's Basic Computer \cite{mano}. Feza Buzluca's Digital Circuits (BLG 231E) Lecture Notes \cite{buzluca} were used for calculation of output flags of ALU. It is assumed that all of the devices use two's complement notation (both for 16-bit and 32-bit operations). 
+
+\subsection{Work Division}
+
+Both team members contributed equally to the project, code files were written partially and bugs were fixed in a back-and-forth style, we haven't used any tracking system such as Github, instead we relied on WhatsApp for communication. Sabyr Bazarymbetov was chosen as a representative and homework files will be uploaded from his account to Ninova.
+
+\begin{itemize}
+\item 150220933 - Sabyr Bazarymbetov:  Design and testing of RF, ARF, ALU, and final integration ALUSys. Report. 
+\item 150220927 - Flavio Habilaj: Design and simulation of 16/32-bit Registers, IR, and DR modules. Report.
+\end{itemize}
+
+\subsection{Part 1a:  16-bit Register:}
+
+A generic 16-bit Register with 1-bit enable (E) and 2-bit FunSel (Function Select) control signals and 16-bit input (I). Using two bits for FunSel allows $2^2=4$ functions and Retain Value (the fifth function) is achieved via setting enable to 0. The functions are Retain Value, Decrement, Increment, Load, Clear. Supports parallel 16-bit input load.
+
+\begin{table}[H]
+    \centering
+    \renewcommand{\arraystretch}{1.3}
+    \begin{tabular}{|c|c|l|}
+        \hline
+        \textbf{E} & \textbf{FunSel} & \textbf{Q\textsuperscript{+}} \\ \hline
+        0 & $\phi$ & Q (Retain value) \\ \hline
+        1 & 00 & Q - 1 (Decrement) \\ \hline
+        1 & 01 & Q + 1 (Increment) \\ \hline
+        1 & 10 & I (Load) \\ \hline
+        1 & 11 & 0 (Clear) \\ \hline
+    \end{tabular}
+    \caption{Characteristic Table: \textbf{16-bit Register}}
+\end{table}
+
+
+\begin{schematics}
+    \textbf{Schematics}
+    \begin{figure}[H]
+    \centering
+    \includegraphics[scale=0.2]{static/RTL/Reg16Bit.pdf}
+    \caption{RTL Schematics for 16-Bit Register}
+    \label{fig:Reg16Bit_RTL}
+    \end{figure}
+    
+    \begin{figure}[H]
+    \centering
+    \includegraphics[scale=0.2]{static/SYN/Reg16Bit.pdf}
+    \caption{SYN Schematics for 16-Bit Register}
+    \label{fig:Reg16Bit_SYN}
+    \end{figure}
+    
+    % \begin{figure}[H]
+    % \centering
+    % \includegraphics[scale=0.5]{static/IMP/Reg16Bit.pdf}
+    % \caption{IMP Schematics for 16-Bit Register}
+    % \label{fig:Reg16Bit_IMP}
+    % \end{figure}
+\end{schematics}
+
+
+\subsection{Part 1b: 32-bit Register}
+
+A generic 32-bit Register with enable (E) and FunSel[2:0] (Function Select) control signals and 32-bit input line (I). A longer bit length for FunSel allows for four more functions in addition to 16-bit Register equivalents (using 32-bit version). The new functions are Load I[7:0], Load I[15:0], 8-bit LSL Load I[7:0], 16-bit Sign Extend input Load I[15:0]. For the Load operations if loading sub parts of I is needed then the input is prefixed with 0s.
+
+\begin{table}[H]
+    \centering
+    \renewcommand{\arraystretch}{1.3}
+    \begin{tabular}{|c|c|l|}
+        \hline
+        \textbf{E} & \textbf{FunSel} & \textbf{Q\textsuperscript{+}} \\ \hline
+        0 & $\phi$ & Q (Retain value) \\ \hline
+        1 & 000 & Q - 1 (Decrement) \\ \hline
+        1 & 001 & Q + 1 (Increment) \\ \hline
+        1 & 010 & I (Load) \\ \hline
+        1 & 011 & 0 (Clear) \\ \hline
+        1 & 100 & Q[31:8] $\leftarrow$ 0,\quad Q[7:0] $\leftarrow$ I[7:0] \\ \hline
+        1 & 101 & Q[31:16] $\leftarrow$ 0,\quad Q[15:0] $\leftarrow$ I[15:0] \\ \hline
+        1 & 110 & Q[31:8] $\leftarrow$ Q[23:0] (8-bit left shift),\newline
+              Q[7:0] $\leftarrow$ I[7:0] \\ \hline
+        1 & 111 & Q[31:16] $\leftarrow$ SignExtend(I[15]),\newline
+              Q[15:0] $\leftarrow$ I[15:0] \\ \hline
+    \end{tabular}
+    \caption{Characteristic Table: \textbf{32-bit Register}}
+\end{table}
+
+
+\begin{schematics}
+    \textbf{Schematics}
+    \begin{figure}[H]
+    \centering
+    \includegraphics[scale=0.2]{static/RTL/Reg32Bit.pdf}
+    \caption{RTL Schematics for 32-bit Register}
+    \label{fig:Reg32bit_RTL}
+    \end{figure}
+    
+    \begin{figure}[H]
+    \centering
+    \includegraphics[scale=0.2]{static/SYN/Reg32Bit.pdf}
+    \caption{SYN Schematics for 32-bit Register}
+    \label{fig:Reg32bit_SYN}
+    \end{figure}
+    
+    \begin{figure}[H]
+    \centering
+    \includegraphics[scale=0.5]{static/IMP/Reg32Bit.pdf}
+    \caption{IMP Schematics for 32-bit Register}
+    \label{fig:Reg32bit_IMP}
+    \end{figure}
+\end{schematics}
+
+
+\subsection{Part 2a: Instruction Register (IR)}
+
+Instruction Register stores 16 bits, Write signal controls enable of IR (the IR only has load signal as we learned during the class), LH control signal controls whether to load Most Significant Byte or Least Significant Byte.
+
+\begin{table}[H]
+    \centering
+    \renewcommand{\arraystretch}{1.3}
+    \begin{tabular}{|c|c|l|}
+        \hline
+        \textbf{LH} & \textbf{Write} & \textbf{IR\textsuperscript{+}} \\ \hline
+        0 & $\phi$ & IR (Retain value) \\ \hline
+        0 & 1 & IR[7:0] $\leftarrow$ I (Load LSB) \\ \hline
+        1 & 1 & IR[15:8] $\leftarrow$ I (Load MSB) \\ \hline
+    \end{tabular}
+    \caption{Characteristic Table: \textbf{Instruction Register}}
+\end{table}
+
+\begin{schematics}
+    \textbf{Schematics}
+    \begin{figure}[H]
+    \centering
+    \includegraphics[scale=0.2]{static/RTL/IR.pdf}
+    \caption{RTL Schematics for IR}
+    \label{fig:IR_RTL}
+    \end{figure}
+    
+    \begin{figure}[H]
+    \centering
+    \includegraphics[scale=0.2]{static/SYN/IR.pdf}
+    \caption{SYN Schematics for IR}
+    \label{fig:IR_SYN}
+    \end{figure}
+    
+    
+    % \begin{figure}[H]
+    % \centering
+    % \includegraphics[scale=0.5]{static/IMP/IR.pdf}
+    % \label{fig:IR_IMP}
+    % \end{figure}
+\end{schematics}    
+
+\subsection{Part 2b: Data Register (DR)}
+
+Data Register has 8-bit Input (I), 1-bit Enable (E), 2-bit Function Select (FunSel), 32-bit Output (DROut). Supported functions are 8-bit Sign Extend, Load I[7:0]; Clear DR[31:8], Load I[7:0]; 8-bit Left Shift DR, Load I[7:0]; 8-bit Right Shift, Load MSB I[7:0].
+
+\begin{table}[H]
+    \centering
+    \renewcommand{\arraystretch}{1.3}
+    \begin{tabular}{|c|c|l|}
+        \hline
+        \textbf{E} & \textbf{FunSel} & \textbf{DR\textsuperscript{+}} \\ \hline
+        0 & $\phi$ & DR (Retain value) \\ \hline
+        1 & 00 & DR[31:8] $\leftarrow$ SignExtend(I[7]) (8-bit sign extend) \\ & & DR[7:0] $\leftarrow$ I[7:0] \\ \hline
+        1 & 01 & DR[31:8] $\leftarrow$ 0 (Clear) \\ & & DR[7:0] $\leftarrow$ I[7:0]  \\ \hline
+        1 & 10 & DR[31:8] $\leftarrow$ DR[23:0] (8-bit left shift) \\ & & DR[7:0] $\leftarrow$ I[7:0] \\ \hline
+        1 & 11 & DR[23:0] $\leftarrow$ DR[31:8] (8-bit right shift) \\ & & DR[31:24] $\leftarrow$ I[7:0] \\ \hline
+    \end{tabular}
+    \caption{Characteristic Table: \textbf{DR Update Logic (8-bit Operations)}}
+\end{table}
+
+
+\begin{schematics}
+    \textbf{Schematics}
+    \begin{figure}[H]
+    \centering
+    \includegraphics[scale=0.2]{static/RTL/DR.pdf}
+    \caption{RTL Schematics for DR}
+    \label{fig:DR_IMP}
+    \end{figure}
+      
+    \begin{figure}[H]
+    \centering
+    \includegraphics[scale=0.5]{static/SYN/DR.pdf}
+    \label{fig:DR_SYN}
+    \end{figure}
+      
+    % \begin{figure}[H]
+    % \centering
+    % \includegraphics[scale=0.5]{static/IMP/DR.pdf}
+    % \label{fig:DR_IMP}
+    % \end{figure}
+\end{schematics}
+      
+
+\subsection{Part 2c: Register File (RF)}
+
+Register File is a complex device with 8 registers: 4 32-bit general purpose registers R1, R2, R3, R4 and 4 32-bit scratch registers S1, S2, S3, S4 (scratch registers perform the same function as temporary registers from the lectures). It has 32-bit Input (I), two 32-bit outputs OutA and OutB, 4-bit RegSel controls to which of {R1, R2, R3, R4} the function selected by 3-bit FunSel is applied, 4-bit ScrSel is responsible for identical behavior for scratch registers as RegSel to general purpose registers, OutASel and OutBSel control which of the eight registers' values are output to the OutA and Out B respectively. It must be noted that multiple registers can be chosen by both RegSel and ScrSel and the function selected by FunSel is applied to all of the selected registers. The registers were instantiated using the 32-bit module. 
+
+\begin{tables}
+    \textbf{RF Specification Tables}
+    \begin{table}[H]
+        \centering
+        \renewcommand{\arraystretch}{1.3}
+        \begin{tabular}{|c|c|}
+            \hline
+            \textbf{OutASel} & \textbf{OutA} \\ \hline
+            000 & R1 \\ \hline
+            001 & R2 \\ \hline
+            010 & R3 \\ \hline
+            011 & R4 \\ \hline
+            100 & S1 \\ \hline
+            101 & S2 \\ \hline
+            110 & S3 \\ \hline
+            111 & S4 \\ \hline
+        \end{tabular}
+        \quad % This command adds horizontal space between the two tables
+        \begin{tabular}{|c|c|}
+            \hline
+            \textbf{OutBSel} & \textbf{OutB} \\ \hline
+            000 & R1 \\ \hline
+            001 & R2 \\ \hline
+            010 & R3 \\ \hline
+            011 & R4 \\ \hline
+            100 & S1 \\ \hline
+            101 & S2 \\ \hline
+            110 & S3 \\ \hline
+            111 & S4 \\ \hline
+        \end{tabular}
+        \caption{OutASel and OutBSel controls.}
+    \end{table}
+
+    \begin{table}[H]
+        \centering
+        \renewcommand{\arraystretch}{1.3}
+        \begin{tabular}{|c|l|}
+            \hline
+            \textbf{FunSel} & \textbf{R\textsubscript{X}\textsuperscript{+} (Next State)} \\ \hline
+            000 & R\textsubscript{X}-1 (Decrement) \\ \hline
+            001 & R\textsubscript{X}+1 (Increment) \\ \hline
+            010 & I (Load) \\ \hline
+            011 & 0 (Clear) \\ \hline
+            100 & R\textsubscript{X} (31-8) $\leftarrow$ Clear, R\textsubscript{X} (7-0) $\leftarrow$ I (7-0) \\ \hline
+            101 & R\textsubscript{X} (31-16) $\leftarrow$ Clear, R\textsubscript{X} (15-0) $\leftarrow$ I (15-0) \\ \hline
+            110 & R\textsubscript{X} (31-8) $\leftarrow$ R\textsubscript{X} (23-0) (8-bit Left Shift) \\
+                & R\textsubscript{X} (7-0) $\leftarrow$ I (7-0) \\ \hline
+            111 & R\textsubscript{X} (31-16) $\leftarrow$ Sign Extend (I (15)) (16-bit sign extend) \\
+                & R\textsubscript{X} (15-0) $\leftarrow$ I (15-0) \\ \hline
+        \end{tabular}
+        \caption{FunSel and R\textsubscript{X} (Next State) controls.}
+    \end{table}
+
+    \begin{table}[H]
+    \centering
+    \renewcommand{\arraystretch}{1.3}
+    \footnotesize \tiny
+    \begin{tabular}{|c|p{5.5cm}|c|p{5.5cm}|} % Adjust p{width} values as needed
+        \hline
+        \textbf{RegSel} & \textbf{Enable General Purpose Registers} & \textbf{RegSel} & \textbf{Enable General Purpose Registers} \\
+        \hline
+        0000 & NO general purpose register is enabled. (All registers retain their values.) & 1000 & Only R1 is enabled. (Function selected by FunSel will be applied to R1.) \\
+        \hline
+        0001 & Only R4 is enabled. (Function selected by FunSel will be applied to R4.) & 1001 & R1 and R4 are enabled. (Function selected by FunSel will be applied to R1 and R4.) \\
+        \hline
+        0010 & Only R3 is enabled. (Function selected by FunSel will be applied to R3.) & 1010 & R1 and R3 are enabled. (Function selected by FunSel will be applied to R1 and R3.) \\
+        \hline
+        0011 & R3 and R4 are enabled. (Function selected by FunSel will be applied to R3 and R4.) & 1011 & R1, R3, and R4 are enabled. (Function selected by FunSel will be applied to R1, R3, and R4.) \\
+        \hline
+        0100 & Only R2 is enabled. (Function selected by FunSel will be applied to R2.) & 1100 & R1 and R2 are enabled. (Function selected by FunSel will be applied to R1 and R2.) \\
+        \hline
+        0101 & R2 and R4 are enabled. (Function selected by FunSel will be applied to R2 and R4.) & 1101 & R1, R2, and R4 are enabled. (Function selected by FunSel will be applied to R1, R2, and R4.) \\
+        \hline
+        0110 & R2 and R3 are enabled. (Function selected by FunSel will be applied to R2 and R3.) & 1110 & R1, R2 and R3 are enabled. (Function selected by FunSel will be applied to R1, R2, and R3.) \\
+        \hline
+        0111 & R2, R3, and R4 are enabled. (Function selected by FunSel will be applied to R2, R3, and R4.) & 1111 & All general purpose registers are enabled. (Function selected by FunSel will be applied to R1, R2, R3 and R4.) \\
+        \hline
+    \end{tabular}
+    \caption{Register Selection and Enable Table}
+    \end{table}
+
+    \begin{table}[H]
+    \centering
+    \renewcommand{\arraystretch}{1.3}
+    \footnotesize \tiny
+    \begin{tabular}{|c|p{5.5cm}|c|p{5.5cm}|} % Adjust p{width} values as needed
+        \hline
+        \textbf{ScrSel} & \textbf{Enable Scratch Registers} & \textbf{ScrSel} & \textbf{Enable Scratch Registers} \\
+        \hline
+        0000 & NO scratch  register is enabled. (All registers retain their values.) & 1000 & Only S1 is enabled. (Function selected by FunSel will be applied to S1.) \\
+        \hline
+        0001 & Only S4 is enabled. (Function selected by FunSel will be applied to S4.) & 1001 & S1 and S4 are enabled. (Function selected by FunSel will be applied to S1 and S4.) \\
+        \hline
+        0010 & Only S3 is enabled. (Function selected by FunSel will be applied to S3.) & 1010 & S1 and S3 are enabled. (Function selected by FunSel will be applied to S1 and S3.) \\
+        \hline
+        0011 & S3 and S4 are enabled. (Function selected by FunSel will be applied to S3 and S4.) & 1011 & S1, S3, and S4 are enabled. (Function selected by FunSel will be applied to S1, S3, and S4.) \\
+        \hline
+        0100 & Only S2 is enabled. (Function selected by FunSel will be applied to S2.) & 1100 & S1 and S2 are enabled. (Function selected by FunSel will be applied to S1 and S2.) \\
+        \hline
+        0101 & S2 and S4 are enabled. (Function selected by FunSel will be applied to S2 and S4.) & 1101 & S1, S2, and S4 are enabled. (Function selected by FunSel will be applied to S1, S2, and S4.) \\
+        \hline
+        0110 & S2 and S3 are enabled. (Function selected by FunSel will be applied to S2 and S3.) & 1110 & S1, S2 and S3 are enabled. (Function selected by FunSel will be applied to S1, S2, and S3.) \\
+        \hline
+        0111 & S2, S3, and S4 are enabled. (Function selected by FunSel will be applied to S2, S3, and S4.) & 1111 & All general purpose registers are enabled. (Function selected by FunSel will be applied to S1, S2, S3 and S4.) \\
+        \hline
+    \end{tabular}
+    \caption{Register Selection and Enable Table}
+    \end{table}    
+\end{tables}
+
+\begin{schematics}
+    \begin{figure}[H]
+    \centering
+    \includegraphics[scale=0.2]{static/RTL/RF.pdf}
+    \caption{RTL Schematics for RF}
+    \label{fig:RF_RTL}
+    \end{figure}
+     
+     
+    \begin{figure}[H]
+    \centering
+    \includegraphics[scale=0.2]{static/SYN/RF.pdf}
+    \caption{SYN Schematics for RF}
+    \label{fig:RF_SYN}
+    \end{figure}
+    
+    
+    % \begin{figure}[H]
+    % \centering
+    % \includegraphics[scale=0.5]{static/IMP/RF.pdf}
+    % \label{fig:RF_IMP}
+    % \end{figure}
+\end{schematics}
+
+
+
+
+
+\subsection{Part 2d: Address Register File (ARF)}
+
+ARF is a module that contains specific purpose registers of the CPU: PC, SP, AR all of which are 16-bit. It has 32-bit Input (I); two 16-bit outputs OutC and OutD, which are controlled by OutCSel and OutDSel, respectively; 3-bit RegSel to enable the registers (multiple registers can be enabled at the same time but the function applied is the same); FunSel which controls the function applied to the register(s). The three internal registers were instantiated using the 16-bit module since the functions were the same. Since the 32-bit input specified in the project description is larger than the register sizes but the input is expected to be loaded in one clock cycle, the input was truncated: lower 16 bits were used as confirmed by the professor Kadir Özlem through Ninova message board.
+
+\begin{tables}
+    \textbf{ARF Specification Tables}
+    \begin{table}[H]
+    \centering
+    \renewcommand{\arraystretch}{1.3}
+    \begin{tabular}{|c|c|c|c|}
+        \hline
+        \textbf{OutCSel} & \textbf{OutC} & \textbf{OutDSel} & \textbf{OutD} \\ \hline
+        00 & PC & 00 & PC \\ \hline
+        01 & SP & 00 & SP \\ \hline
+        10 & AR & 10 & AR \\ \hline
+        11 & AR & 11 & AR \\ \hline
+    \end{tabular}
+    \caption{OutCSel and OutDSel Controls}
+    \end{table}
+
+    \begin{table}[H]
+    \centering
+    \renewcommand{\arraystretch}{1.3}
+    \begin{tabular}{|c|c|}
+        \hline
+        \textbf{FunSel} & \textbf{R\textsubscript{+}(Next State)} \\ \hline
+        00 & R\textsubscript{x} - 1 (Decrement) \\ \hline
+        01 & R\textsubscript{x} + 1 (Increment) \\ \hline
+        10 & I (Load) \\ \hline
+        11 & 0 (Clear) \\ \hline
+    \end{tabular}
+    \caption{FunSel Control Input}
+    \end{table}
+    
+
+    \begin{table}[H]
+    \centering
+    \footnotesize \tiny
+    \renewcommand{\arraystretch}{1.3}
+    \begin{tabular}{|c|p{6cm}|c|p{6cm}|}
+        \hline
+        \textbf{ScrSel} & \textbf{Enable General Purpose Registers} & \textbf{ScrSel} & \textbf{Enable General Purpose Registers} \\ \hline
+        000 & NO registers is enabled. (All registers retain their values.) & 100 & Only PC is enabled. (Function selected by FunSel will be applied to PC.) \\ \hline
+        001 & Only AR is enabled. (Function selected by FunSel will be applied to AR.) & 101 & PC and AR are enabled. (Function selected by FunSel will be applied to PC.) \\ \hline
+        010 & Only SP is enabled. (Function selected by FunSel will be applied to SP.) & 110 & PC and SP are enabled. (Function selected by FunSel will be applied to PC and SP.) \\ \hline
+        011 & SP and AR are enabled. (Function selected by FunSel will be applied to SP and AR.) & 111 & All registers are enabled. (Function selected by FunSel will be applied to PC, SP, and AR.) \\ \hline
+    \end{tabular}
+    \caption{RegSel Control Table}
+    \end{table}
+\end{tables}
+
+\begin{schematics}
+    \textbf{Schematics}
+    \begin{figure}[H]
+    \centering
+    \includegraphics[scale=0.2]{static/RTL/ARF.pdf}
+    \caption{RTL Schematics for ARF}
+    \label{fig:ARF_RTL}
+    \end{figure}
+    
+    \begin{figure}[H]
+    \centering
+    \includegraphics[scale=0.2]{static/SYN/ARF.pdf}
+    \caption{SYN Schematics for ARF}
+    \label{fig:ARF_SYN}
+    \end{figure}
+    
+    % \begin{figure}[H]
+    % \centering
+    % \includegraphics[scale=0.3]{static/IMP/ARF.pdf}
+    % \caption{IMP Schematics for ARF}
+    % \label{fig:ARF_IMP}
+    % \end{figure}
+\end{schematics}
+
+
+\subsection{Part 3: Arithmetic Logic Unit (ALU)}
+
+One of the most important devices in a CPU is ALU. ALU of this project supports 16 functions with two modes: 16-bit and 32-bit. It has two 32 bit inputs A and B, 5-bit Function Selector FunSel, four status flags FlagsOut which were stored in a four bit register, 32-bit output ALUOut, 1-bit WF control signal which controlled whether flags needed to be updated. Some of the operations make use of the carry flag. Zero flag was set by checking if 16-bits of the ALUOut[15:0] or the full ALUOut was all zeros. Carry Flag was computed differently for some operations (using the lecture slides from the digital circuits class), Overflow flag was set to 1 if the ALUOut went out of the representable range, negative is either ALUOut[15] or ALUOut[31] depending on the function applied.
+
+The schematics are available in the report zip since they might not be visible when rendered in this pdf.
+
+\begin{tables}
+    \textbf{Tables}
+    \begin{table}[H]
+    \centering
+    \footnotesize \tiny
+    \renewcommand{\arraystretch}{1.3}
+    \begin{tabular}{|c|p{3.5cm}|c|c|c|c|}
+        \hline
+        \textbf{FunSel} & \textbf{ALUOut} & \textbf{Z} & \textbf{C} & \textbf{N} & \textbf{O} \\ \hline
+        00000 & A (16-bit) & + & - & + & - \\ \hline
+        00001 & B (16-bit) & + & - & + & - \\ \hline
+        00010 & NOT A (16-bit) & + & - & + & - \\ \hline
+        00011 & NOT B (16-bit) & + & - & + & - \\ \hline
+        00100 & A + B (16-bit) & + & + & + & + \\ \hline
+        00101 & A + B + Carry (16-bit) & + & + & + & + \\ \hline
+        00110 & A $-$ B (16-bit) & + & + & + & + \\ \hline
+        00111 & A AND B (16-bit) & + & - & + & - \\ \hline
+        01000 & A OR B (16-bit) & + & - & + & - \\ \hline
+        01001 & A XOR B (16-bit) & + & - & + & - \\ \hline
+        01010 & A NAND B (16-bit) & + & - & + & - \\ \hline
+        01011 & LSL A (16-bit) & + & + & + & - \\ \hline
+        01100 & LSR A (16-bit) & + & + & + & - \\ \hline
+        01101 & ASR A (16-bit) & + & - & + & - \\ \hline
+        01110 & CSL A (16-bit) & + & + & + & - \\ \hline
+        01111 & CSR A (16-bit) & + & + & + & - \\ \hline
+    \end{tabular}
+    \quad % Add some horizontal space between tables
+    \begin{tabular}{|c|p{3.5cm}|c|c|c|c|}
+        \hline
+        \textbf{FunSel} & \textbf{ALUOut} & \textbf{Z} & \textbf{C} & \textbf{N} & \textbf{O} \\ \hline
+        10000 & A (32-bit) & + & - & + & - \\ \hline
+        10001 & B (32-bit) & + & - & + & - \\ \hline
+        10010 & NOT A (32-bit) & + & - & + & - \\ \hline
+        10011 & NOT B (32-bit) & + & - & + & - \\ \hline
+        10100 & A + B (32-bit) & + & + & + & + \\ \hline
+        10101 & A + B + Carry (32-bit) & + & + & + & + \\ \hline
+        10110 & A $-$ B (32-bit) & + & + & + & + \\ \hline
+        10111 & A AND B (32-bit) & + & - & + & - \\ \hline
+        11000 & A OR B (32-bit) & + & - & + & - \\ \hline
+        11001 & A XOR B (32-bit) & + & - & + & - \\ \hline
+        11010 & A NAND B (32-bit) & + & - & + & - \\ \hline
+        11011 & LSL A (32-bit) & + & + & + & - \\ \hline
+        11100 & LSR A (32-bit) & + & + & + & - \\ \hline
+        11101 & ASR A (32-bit) & + & - & + & - \\ \hline
+        11110 & CSL A (32-bit) & + & + & + & - \\ \hline
+        11111 & CSR A (32-bit) & + & + & + & - \\ \hline
+    \end{tabular}
+    \caption{ALU Operations and Flag Output Updates}
+    \end{table}
+\end{tables}
+
+
+
+
+\begin{schematics}
+    \textbf{Schematics}
+    \begin{figure}[H]
+    \centering
+    \includegraphics[scale=0.2]{static/RTL/ALU.pdf}
+    \label{fig:ALU_RTL}
+    \caption{RTL Schematics for ALU}
+    \end{figure}
+    
+    \begin{figure}[H]
+    \centering
+    \includegraphics[scale=0.2]{static/SYN/ALU.pdf}
+    \label{fig:ALU_SYN}
+    \caption{SYN Schematics for ALU}
+    \end{figure}
+    
+    % \begin{figure}[H]
+    % \centering
+    % \includegraphics[scale=0.2]{static/IMP/ALU.pdf}
+    % \label{fig:ALU_IMP}
+    % \end{figure}
+\end{schematics}]
+
+\subsection{Part 4: Arithmetic Logic Unit System (ALUSys)}
+
+All of the modules from the previous part were combined into a large system name. This module implements the necessary inter-device connections and sets up control signals and multiplexers. In addition to the modules described in this report, there is an already functioning RAM (memory) module which was connected using the "Add Memory Source to Project.pdf" file present. The control signals for ALUSys are as follows:
+
+\begin{controls}
+    \footnotesize \tiny
+    \textbf{Register File Controls:}
+    \begin{itemize}
+      \item 3-bit \texttt{RF\_OutASel}
+      \item 3-bit \texttt{RF\_OutBSel}
+      \item 3-bit \texttt{RF\_FunSel}
+      \item 4-bit \texttt{RF\_RegSel}
+      \item 4-bit \texttt{RF\_ScrSel}
+    \end{itemize}
+    
+    \vspace{0.5em}
+    \textbf{ALU Controls:}
+    \begin{itemize}
+      \item 5-bit \texttt{ALU\_FunSel}
+      \item 1-bit \texttt{ALU\_WF}
+    \end{itemize}
+    
+    \vspace{0.5em}
+    \textbf{Address Register File (ARF) Controls:}
+    \begin{itemize}
+      \item 2-bit \texttt{ARF\_OutCSel}
+      \item 2-bit \texttt{ARF\_OutDSel}
+      \item 2-bit \texttt{ARF\_FunSel}
+      \item 3-bit \texttt{ARF\_RegSel}
+    \end{itemize}
+    
+    \vspace{0.5em}
+    \textbf{Instruction Register:}
+    \begin{itemize}
+      \item 1-bit \texttt{IR\_LH}
+      \item 1-bit \texttt{IR\_Write}
+    \end{itemize}
+    
+    \vspace{0.5em}
+    \textbf{Memory Controls:}
+    \begin{itemize}
+      \item 1-bit \texttt{Mem\_WR}
+      \item 1-bit \texttt{Mem\_CS}
+    \end{itemize}
+    
+    \vspace{0.5em}
+    \textbf{Multiplexer Controls:}
+    \begin{itemize}
+      \item 2-bit \texttt{MuxASel}
+      \item 2-bit \texttt{MuxBSel}
+      \item 2-bit \texttt{MuxCSel}
+      \item 1-bit \texttt{MuxDSel}
+    \end{itemize}
+    
+    \vspace{0.5em}
+    \textbf{Data Register Controls:}
+    \begin{itemize}
+      \item 2-bit \texttt{DR\_FunSel}
+      \item 1-bit \texttt{DR\_E}
+    \end{itemize}
+    
+    \vspace{0.5em}
+    \textbf{Clock Signal:}
+    \begin{itemize}
+      \item 1-bit \texttt{Clock}
+    \end{itemize}
+\end{controls} 
+
+\begin{tables}
+    \textbf{Tables}
+    \begin{table}[H]
+    \centering
+    \renewcommand{\arraystretch}{1.3}
+    \begin{tabular}{|c|c|}
+        \hline
+        \textbf{MuxASel} & \textbf{MuxAOut} \\ \hline
+        00 & ALUOut \\ \hline
+        01 & ARF OutC \\ \hline
+        10 & DROut \\ \hline
+        11 & IROut (7:0) \\ \hline
+    \end{tabular}
+    \caption{Multiplexer A Specification Table}
+    \end{table}
+    
+    \begin{table}[H]
+    \centering
+    \renewcommand{\arraystretch}{1.3}
+    \begin{tabular}{|c|c|}
+        \hline
+        \textbf{MuxBSel} & \textbf{MuxBOut} \\ \hline
+        00 & ALUOut \\ \hline
+        01 & ARF OutC \\ \hline
+        10 & DROut \\ \hline
+        11 & IROut (7:0) \\ \hline
+    \end{tabular}
+    \caption{Multiplexer B Specification Table}
+    \end{table}    
+
+    \begin{table}[H]
+    \centering
+    \renewcommand{\arraystretch}{1.3}
+    \begin{tabular}{|c|c|}
+        \hline
+        \textbf{MuxCSel} & \textbf{MuxCOut} \\ \hline
+        00 & ALUOut (7-0) \\ \hline
+        01 & ALUOut (15-8) \\ \hline
+        10 & ALUOut (23-16) \\ \hline
+        11 & ALUOut (31-24) \\ \hline
+    \end{tabular}
+    \caption{Multiplexer C Specification Table}
+    \end{table}
+
+    \begin{table}[H]
+    \centering
+    \renewcommand{\arraystretch}{1.3}
+    \begin{tabular}{|c|c|}
+        \hline
+        \textbf{MuxDSel} & \textbf{MuxDOut} \\ \hline
+        0 & RF OutA \\ \hline
+        1 & ARF OutC \\ \hline
+    \end{tabular}
+    \caption{Multiplexer D Specification Table}
+    \end{table}
+\end{tables}
+
+\begin{schematics}
+    \textbf{Schematics}
+    The schematics might not be not visible when rendered in this pdf. All schematics are available as separate PDFs.
+
+    \begin{figure}[H]
+        \centering
+        \includegraphics[scale=0.2]{static/RTL/ALUSys.pdf}
+        \caption{RTL Schematics for ALUSys}
+        \label{fig:RTL_ALUSys}
+    \end{figure}
+\end{schematics}
+   
+\section{RESULTS [15 points]}
+
+All modules passed the provided simulation tests without errors. Below are some highlights:
+
+\begin{itemize}
+\item 16-bit and 32-bit registers performed all control operations correctly.
+\item IR and DR registered accurate LSB/MSB and full-word loads using 8-bit input.
+\item ALU generated accurate results for all operations and correctly set the Z, N, C, and O flags.
+\item Register files (RF, ARF) demonstrated correct behavior.
+\item The integrated system functioned properly, with correct multiplexer selections propagating values as expected.
+\end{itemize}
+
+
+\subsection{Simulation Outputs}
+We have not written our own test simulations, the following are simulation outputs using the simulation files from the course instructor.
+
+\begin{figure}[H]
+\centering
+\includegraphics[scale=0.2]{static/sim_outputs/Reg16Bit.png}
+\label{fig:SIM_Reg16bit}
+\caption{Simulation output for 16-bit Register}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[scale=0.2]{static/sim_outputs/Reg32Bit.png}
+\label{fig:SIM_Reg132bit}
+\caption{Simulation output for 32-bit Register}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[scale=0.2]{static/sim_outputs/IR.png}
+\label{fig:SIM_IR}
+\caption{Simulation output for Instruction Register}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[scale=0.2]{static/sim_outputs/DR.png}
+\label{fig:SIM_DR}
+\caption{Simulation output for Data Register}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[scale=0.2]{static/sim_outputs/RF.png}
+\label{fig:SIM_RF}
+\caption{Simulation output for Register File}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[scale=0.2]{static/sim_outputs/ARF.png}
+\label{fig:SIM_ARF}
+\caption{Simulation output for Address Register File}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[scale=0.2]{static/sim_outputs/ALU.png}
+\label{fig:SIM_ALU}
+\caption{Simulation output for Arithmetic Logic Unit}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[scale=0.2]{static/sim_outputs/ALUSys.png}
+\label{fig:SIM_ALUSys}
+\caption{Simulation output for Arithmetic Logic Unit System}
+\end{figure}
+
+
+\subsection{Resource Utilization}
+
+Resource Utilization Reports might be incorrect and are included as approximations.
+
+\begin{figure}[H]
+\centering
+\includegraphics[scale=0.2]{static/Utilization/Reg32Bit.png}
+\label{fig:Util_Reg32bit} 
+\caption{Resource Utilization for Reg32Bit}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[scale=0.2]{static/Utilization/RF.png}
+\label{fig:Util_RF} 
+\caption{Resource Utilization for Register File}
+\end{figure}
+
+
+
+\section{DISCUSSION [25 points]}
+
+The project emphasized the modular design and hierarchical integration of components. 
+
+Group collaboration was critical, especially during the debugging and simulation stages. Each part was assigned and reviewed collectively to ensure compatibility between modules. The provided testbench files were essential in identifying misbehaving control signal implementations early.
+
+All Verilog modules adhered to best practices: minimal combinational loops, synchronized with positive clock edges, and proper use of case statements for control logic. We iterated through functional and logic-level simulation until outputs matched expected results for all test vectors.
+
+\section{CONCLUSION [10 points]}
+
+This project deepened our understanding of computer organization concepts, particularly how register files and ALUs are structured and interact. We gained hands-on experience with Verilog module design and debugging, as well as system-level integration. Challenges such as input width mismatches, synchronization of multiple modules, and signal propagation helped solidify our comprehension of digital design. We now feel more confident in designing low-level digital systems and managing multi-module architectures. Verilog syntax became clearer throughout the project, the 
+
+One key challenge was ensuring timing correctness when updating [ALU.FlagsOut]. The project description file has multiple issues and details are missing or straight incorrect which caused a lot of stress initially, however, through collaboration and critical thinking, we were successful in implementing the project properly on time. The professor's prompt replies to our questions was detrimental to our success.
+
+
+\newpage
+\addcontentsline{top}{section}{\numberline {}REFERENCES}
+
+
+% \bibliographystyle{ieeetr} 
+\bibliographystyle{unsrt}
+\bibliography{reference}
+
+\end{document}

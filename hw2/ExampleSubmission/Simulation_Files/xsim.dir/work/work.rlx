@@ -1,0 +1,18 @@
+0.7
+2020.2
+Nov  8 2024
+22:36:55
+/home/sabyr/Documents/comp_org/hw2/ExampleSubmission/AddressRegisterFile.v,1754216102,verilog,,,,AddressRegisterFile,,,,,,,,
+/home/sabyr/Documents/comp_org/hw2/ExampleSubmission/ArithmeticLogicUnit.v,1754588692,verilog,,,,ArithmeticLogicUnit,,,,,,,,
+/home/sabyr/Documents/comp_org/hw2/ExampleSubmission/ArithmeticLogicUnitSystem.v,1754216844,verilog,,,,ArithmeticLogicUnitSystem,,,,,,,,
+/home/sabyr/Documents/comp_org/hw2/ExampleSubmission/CPUSystem.v,1754822181,verilog,,,,CPUSystem,,,,,,,,
+/home/sabyr/Documents/comp_org/hw2/ExampleSubmission/CPUSystemSimulation.v,1754655180,verilog,,,,CPUSystemSimulation,,,,,,,,
+/home/sabyr/Documents/comp_org/hw2/ExampleSubmission/CPUSystemSimulation_Factorial.v,1754840176,verilog,,,,CPUSystemSimulation_Factorial,,,,,,,,
+/home/sabyr/Documents/comp_org/hw2/ExampleSubmission/DataRegister.v,1754216355,verilog,,,,DataRegister,,,,,,,,
+/home/sabyr/Documents/comp_org/hw2/ExampleSubmission/Helper.v,1753855632,verilog,,,,CrystalOscillator;FileOperation;ResetGenerator,,,,,,,,
+/home/sabyr/Documents/comp_org/hw2/ExampleSubmission/InstructionRegister.v,1752334149,verilog,,,,InstructionRegister,,,,,,,,
+/home/sabyr/Documents/comp_org/hw2/ExampleSubmission/Memory.v,1709980322,verilog,,,,Memory,,,,,,,,
+/home/sabyr/Documents/comp_org/hw2/ExampleSubmission/Register16bit.v,1754216163,verilog,,,,Register16bit,,,,,,,,
+/home/sabyr/Documents/comp_org/hw2/ExampleSubmission/Register32bit.v,1754216210,verilog,,,,Register32bit,,,,,,,,
+/home/sabyr/Documents/comp_org/hw2/ExampleSubmission/RegisterFile.v,1754216277,verilog,,,,RegisterFile,,,,,,,,
+/home/sabyr/Documents/comp_org/hw2/ExampleSubmission/sequence_counterSimulation.v,1753858232,verilog,,,,SC_tb,,,,,,,,

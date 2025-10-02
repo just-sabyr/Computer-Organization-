@@ -1,0 +1,9 @@
+INFO: [VRFC 10-2263] Analyzing Verilog file "/home/sabyr/Documents/comp_org/hw2_gui/project_1.sim/sim_1/impl/func/xsim/CPUSystemSimulation_Factorial_func_impl.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module CPUSystem
+INFO: [VRFC 10-311] analyzing module glbl
+INFO: [VRFC 10-2263] Analyzing Verilog file "/home/sabyr/Documents/comp_org/hw2_gui/project_1.srcs/sources_1/imports/ExampleSubmission/Helper.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module FileOperation
+INFO: [VRFC 10-311] analyzing module CrystalOscillator
+INFO: [VRFC 10-311] analyzing module ResetGenerator
+INFO: [VRFC 10-2263] Analyzing Verilog file "/home/sabyr/Documents/comp_org/hw2_gui/project_1.srcs/sim_1/imports/ExampleSubmission/CPUSystemSimulation_Factorial.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module CPUSystemSimulation_Factorial

@@ -1,0 +1,20 @@
+# compile verilog/system verilog design source files
+verilog xil_defaultlib  \
+"../../../../project_1.srcs/sources_1/imports/ExampleSubmission/AddressRegisterFile.v" \
+"../../../../project_1.srcs/sources_1/imports/ExampleSubmission/ArithmeticLogicUnit.v" \
+"../../../../project_1.srcs/sources_1/imports/ExampleSubmission/ArithmeticLogicUnitSystem.v" \
+"../../../../project_1.srcs/sources_1/imports/ExampleSubmission/CPUSystem.v" \
+"../../../../project_1.srcs/sources_1/imports/ExampleSubmission/DataRegister.v" \
+"../../../../project_1.srcs/sources_1/imports/ExampleSubmission/Helper.v" \
+"../../../../project_1.srcs/sources_1/imports/ExampleSubmission/InstructionRegister.v" \
+"../../../../project_1.srcs/sources_1/imports/ExampleSubmission/Memory.v" \
+"../../../../project_1.srcs/sources_1/imports/ExampleSubmission/Register16bit.v" \
+"../../../../project_1.srcs/sources_1/imports/ExampleSubmission/Register32bit.v" \
+"../../../../project_1.srcs/sources_1/imports/ExampleSubmission/RegisterFile.v" \
+"../../../../project_1.srcs/sim_1/imports/ExampleSubmission/CPUSystemSimulation_Factorial.v" \
+
+# compile glbl module
+verilog xil_defaultlib "glbl.v"
+
+# Do not sort compile order
+nosort

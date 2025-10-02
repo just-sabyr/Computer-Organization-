@@ -1,0 +1,39 @@
+#-----------------------------------------------------------
+# xsim v2024.2 (64-bit)
+# SW Build 5239630 on Fri Nov 08 22:34:34 MST 2024
+# IP Build 5239520 on Sun Nov 10 16:12:51 MST 2024
+# SharedData Build 5239561 on Fri Nov 08 14:39:27 MST 2024
+# Start of session at: Wed Jul 23 20:04:22 2025
+# Process ID         : 11022
+# Current directory  : /home/sabyr/Documents/comp_org/hw1/ExampleSubmission/Simulation_Files
+# Command line       : xsim -mode tcl -source {xsim.dir/addregfilesim/xsim_script.tcl}
+# Log file           : /home/sabyr/Documents/comp_org/hw1/ExampleSubmission/Simulation_Files/xsim.log
+# Journal file       : /home/sabyr/Documents/comp_org/hw1/ExampleSubmission/Simulation_Files/xsim.jou
+# Running On         : ASUS
+# Platform           : Ubuntu
+# Operating System   : Ubuntu 22.04.5 LTS
+# Processor Detail   : 11th Gen Intel(R) Core(TM) i5-1135G7 @ 2.40GHz
+# CPU Frequency      : 813.986 MHz
+# CPU Physical cores : 4
+# CPU Logical cores  : 8
+# Host memory        : 8008 MB
+# Swap memory        : 2147 MB
+# Total Virtual      : 10155 MB
+# Available Virtual  : 7417 MB
+#-----------------------------------------------------------
+source xsim.dir/addregfilesim/xsim_script.tcl
+# xsim {addregfilesim} -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+------------------------------------
+AddressRegisterFile Simulation Started
+[PASS] Test No: 1, Component: OutC, Actual Value: 0x00001234, Expected Value: 0x00001234
+[PASS] Test No: 1, Component: OutD, Actual Value: 0x00005678, Expected Value: 0x00005678
+[PASS] Test No: 2, Component: OutC, Actual Value: 0x00001234, Expected Value: 0x00001234
+[PASS] Test No: 2, Component: OutD, Actual Value: 0x00003548, Expected Value: 0x00003548
+AddressRegisterFile Simulation Finished
+0 Test Failed
+4 Test Passed
+------------------------------------
+exit
+INFO: [Common 17-206] Exiting xsim at Wed Jul 23 20:04:25 2025...

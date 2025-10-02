@@ -1,0 +1,8 @@
+# compile verilog/system verilog design source files
+verilog xil_defaultlib  \
+"CPUSystemSimulation_Factorial_func_impl.v" \
+"../../../../../project_1.srcs/sources_1/imports/ExampleSubmission/Helper.v" \
+"../../../../../project_1.srcs/sim_1/imports/ExampleSubmission/CPUSystemSimulation_Factorial.v" \
+
+# Do not sort compile order
+nosort

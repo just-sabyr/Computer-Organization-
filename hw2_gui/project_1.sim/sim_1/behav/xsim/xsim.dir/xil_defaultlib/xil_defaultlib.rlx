@@ -1,0 +1,18 @@
+0.7
+2020.2
+Nov  8 2024
+22:36:55
+/home/sabyr/Documents/comp_org/hw2_gui/project_1.sim/sim_1/behav/xsim/glbl.v,1724786425,verilog,,,,glbl,,,,,,,,
+/home/sabyr/Documents/comp_org/hw2_gui/project_1.srcs/sim_1/imports/ExampleSubmission/CPUSystemSimulation.v,1754655180,verilog,,,,CPUSystemSimulation,,,,,,,,
+/home/sabyr/Documents/comp_org/hw2_gui/project_1.srcs/sim_1/imports/ExampleSubmission/CPUSystemSimulation_Factorial.v,1754827454,verilog,,,,CPUSystemSimulation_Factorial,,,,,,,,
+/home/sabyr/Documents/comp_org/hw2_gui/project_1.srcs/sources_1/imports/ExampleSubmission/AddressRegisterFile.v,1754216102,verilog,,/home/sabyr/Documents/comp_org/hw2_gui/project_1.srcs/sources_1/imports/ExampleSubmission/ArithmeticLogicUnit.v,,AddressRegisterFile,,,,,,,,
+/home/sabyr/Documents/comp_org/hw2_gui/project_1.srcs/sources_1/imports/ExampleSubmission/ArithmeticLogicUnit.v,1754588692,verilog,,/home/sabyr/Documents/comp_org/hw2_gui/project_1.srcs/sources_1/imports/ExampleSubmission/ArithmeticLogicUnitSystem.v,,ArithmeticLogicUnit,,,,,,,,
+/home/sabyr/Documents/comp_org/hw2_gui/project_1.srcs/sources_1/imports/ExampleSubmission/ArithmeticLogicUnitSystem.v,1754216844,verilog,,/home/sabyr/Documents/comp_org/hw2_gui/project_1.srcs/sources_1/imports/ExampleSubmission/CPUSystem.v,,ArithmeticLogicUnitSystem,,,,,,,,
+/home/sabyr/Documents/comp_org/hw2_gui/project_1.srcs/sources_1/imports/ExampleSubmission/CPUSystem.v,1754827175,verilog,,/home/sabyr/Documents/comp_org/hw2_gui/project_1.srcs/sources_1/imports/ExampleSubmission/DataRegister.v,,CPUSystem,,,,,,,,
+/home/sabyr/Documents/comp_org/hw2_gui/project_1.srcs/sources_1/imports/ExampleSubmission/DataRegister.v,1754216355,verilog,,/home/sabyr/Documents/comp_org/hw2_gui/project_1.srcs/sources_1/imports/ExampleSubmission/Helper.v,,DataRegister,,,,,,,,
+/home/sabyr/Documents/comp_org/hw2_gui/project_1.srcs/sources_1/imports/ExampleSubmission/Helper.v,1753855632,verilog,,/home/sabyr/Documents/comp_org/hw2_gui/project_1.srcs/sources_1/imports/ExampleSubmission/InstructionRegister.v,,CrystalOscillator;FileOperation;ResetGenerator,,,,,,,,
+/home/sabyr/Documents/comp_org/hw2_gui/project_1.srcs/sources_1/imports/ExampleSubmission/InstructionRegister.v,1752334149,verilog,,/home/sabyr/Documents/comp_org/hw2_gui/project_1.srcs/sources_1/imports/ExampleSubmission/Memory.v,,InstructionRegister,,,,,,,,
+/home/sabyr/Documents/comp_org/hw2_gui/project_1.srcs/sources_1/imports/ExampleSubmission/Memory.v,1709980322,verilog,,/home/sabyr/Documents/comp_org/hw2_gui/project_1.srcs/sources_1/imports/ExampleSubmission/Register16bit.v,,Memory,,,,,,,,
+/home/sabyr/Documents/comp_org/hw2_gui/project_1.srcs/sources_1/imports/ExampleSubmission/Register16bit.v,1754216163,verilog,,/home/sabyr/Documents/comp_org/hw2_gui/project_1.srcs/sources_1/imports/ExampleSubmission/Register32bit.v,,Register16bit,,,,,,,,
+/home/sabyr/Documents/comp_org/hw2_gui/project_1.srcs/sources_1/imports/ExampleSubmission/Register32bit.v,1754216210,verilog,,/home/sabyr/Documents/comp_org/hw2_gui/project_1.srcs/sources_1/imports/ExampleSubmission/RegisterFile.v,,Register32bit,,,,,,,,
+/home/sabyr/Documents/comp_org/hw2_gui/project_1.srcs/sources_1/imports/ExampleSubmission/RegisterFile.v,1754216277,verilog,,/home/sabyr/Documents/comp_org/hw2_gui/project_1.srcs/sim_1/imports/ExampleSubmission/CPUSystemSimulation_Factorial.v,,RegisterFile,,,,,,,,

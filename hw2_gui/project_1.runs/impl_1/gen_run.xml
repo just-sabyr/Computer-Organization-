@@ -1,0 +1,222 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GenRun Id="impl_1" LaunchPart="xc7a100tcsg324-1" LaunchTime="1754826728">
+  <File Type="POSTROUTE-PHYSOPT-RQS-RPT" Name="postroute_physopt_report_qor_suggestions_0.rpt"/>
+  <File Type="ROUTE-RQS-RPT" Name="route_report_qor_suggestions_0.rpt"/>
+  <File Type="POSTROUTE-PHYSOPT-RQS" Name="CPUSystem_postroute_physopted.rqs"/>
+  <File Type="ROUTE-RQS" Name="CPUSystem_routed.rqs"/>
+  <File Type="RBD_FILE" Name="CPUSystem.rbd"/>
+  <File Type="NPI_FILE" Name="CPUSystem.npi"/>
+  <File Type="RNPI_FILE" Name="CPUSystem.rnpi"/>
+  <File Type="ROUTE-BUS-SKEW" Name="CPUSystem_bus_skew_routed.rpt"/>
+  <File Type="ROUTE-CLK" Name="CPUSystem_clock_utilization_routed.rpt"/>
+  <File Type="ROUTE-SIMILARITY" Name="CPUSystem_incremental_reuse_routed.rpt"/>
+  <File Type="ROUTE-METHODOLOGY-DRC-PB" Name="CPUSystem_methodology_drc_routed.pb"/>
+  <File Type="ROUTE-METHODOLOGY-DRC-RPX" Name="CPUSystem_methodology_drc_routed.rpx"/>
+  <File Type="ROUTE-METHODOLOGY-DRC" Name="CPUSystem_methodology_drc_routed.rpt"/>
+  <File Type="ROUTE-DRC-RPX" Name="CPUSystem_drc_routed.rpx"/>
+  <File Type="ROUTE-PWR-RPX" Name="CPUSystem_power_routed.rpx"/>
+  <File Type="ROUTE-STATUS" Name="CPUSystem_route_status.rpt"/>
+  <File Type="ROUTE-TIMING-RPX" Name="CPUSystem_timing_summary_routed.rpx"/>
+  <File Type="ROUTE-TIMINGSUMMARY" Name="CPUSystem_timing_summary_routed.rpt"/>
+  <File Type="ROUTE-PWR-SUM" Name="CPUSystem_power_summary_routed.pb"/>
+  <File Type="ROUTE-PWR" Name="CPUSystem_power_routed.rpt"/>
+  <File Type="OPT-DRC" Name="CPUSystem_drc_opted.rpt"/>
+  <File Type="ROUTE-STATUS-PB" Name="CPUSystem_route_status.pb"/>
+  <File Type="ROUTE-DRC" Name="CPUSystem_drc_routed.rpt"/>
+  <File Type="PLACE-UTIL" Name="CPUSystem_utilization_placed.rpt"/>
+  <File Type="PLACE-UTIL-PB" Name="CPUSystem_utilization_placed.pb"/>
+  <File Type="PLACE-IO" Name="CPUSystem_io_placed.rpt"/>
+  <File Type="ROUTE-DRC-PB" Name="CPUSystem_drc_routed.pb"/>
+  <File Type="OPT-HWDEF" Name="CPUSystem.hwdef"/>
+  <File Type="PLACE-CTRL" Name="CPUSystem_control_sets_placed.rpt"/>
+  <File Type="ROUTE-BUS-SKEW-RPX" Name="CPUSystem_bus_skew_routed.rpx"/>
+  <File Type="REPORTS-TCL" Name="CPUSystem_reports.tcl"/>
+  <File Type="ROUTE-BUS-SKEW-PB" Name="CPUSystem_bus_skew_routed.pb"/>
+  <File Type="PA-TCL" Name="CPUSystem.tcl"/>
+  <File Type="POSTROUTE-PHYSOPT-TIMING" Name="CPUSystem_timing_summary_postroute_physopted.rpt"/>
+  <File Type="POSTROUTE-PHYSOPT-TIMING-RPX" Name="CPUSystem_timing_summary_postroute_physopted.rpx"/>
+  <File Type="POSTROUTE-PHYSOPT-TIMING-PB" Name="CPUSystem_timing_summary_postroute_physopted.pb"/>
+  <File Type="RDI-RDI" Name="CPUSystem.vdi"/>
+  <File Type="POSTROUTE-PHYSOPT-BUS-SKEW" Name="CPUSystem_bus_skew_postroute_physopted.rpt"/>
+  <File Type="POSTROUTE-PHYSOPT-BUS-SKEW-RPX" Name="CPUSystem_bus_skew_postroute_physopted.rpx"/>
+  <File Type="POSTROUTE-PHYSOPT-BUS-SKEW-PB" Name="CPUSystem_bus_skew_postroute_physopted.pb"/>
+  <File Type="BG-BIT" Name="CPUSystem.bit"/>
+  <File Type="PDI-FILE" Name="CPUSystem.pdi"/>
+  <File Type="BG-DRC" Name="CPUSystem.drc"/>
+  <File Type="BG-BGN" Name="CPUSystem.bgn"/>
+  <File Type="RCFI_FILE" Name="CPUSystem.rcfi"/>
+  <File Type="BG-BIN" Name="CPUSystem.bin"/>
+  <File Type="CFI_FILE" Name="CPUSystem.cfi"/>
+  <File Type="BITSTR-MSK" Name="CPUSystem.msk"/>
+  <File Type="BITSTR-RBT" Name="CPUSystem.rbt"/>
+  <File Type="BITSTR-NKY" Name="CPUSystem.nky"/>
+  <File Type="BITSTR-BMM" Name="CPUSystem_bd.bmm"/>
+  <File Type="BITSTR-MMI" Name="CPUSystem.mmi"/>
+  <File Type="BITSTR-SYSDEF" Name="CPUSystem.sysdef"/>
+  <File Type="BITSTR-LTX" Name="debug_nets.ltx"/>
+  <File Type="BITSTR-LTX" Name="CPUSystem.ltx"/>
+  <File Type="WBT-USG" Name="usage_statistics_webtalk.html"/>
+  <File Type="PLACE-PRE-SIMILARITY" Name="CPUSystem_incremental_reuse_pre_placed.rpt"/>
+  <File Type="ROUTE-DCP" Name="CPUSystem_routed.dcp"/>
+  <File Type="ROUTE-ERROR-DCP" Name="CPUSystem_routed_error.dcp"/>
+  <File Type="ROUTE-BLACKBOX-DCP" Name="CPUSystem_routed_bb.dcp"/>
+  <File Type="ROUTE-TIMING-PB" Name="CPUSystem_timing_summary_routed.pb"/>
+  <File Type="OPT-DCP" Name="CPUSystem_opt.dcp"/>
+  <File Type="PLACE-DCP" Name="CPUSystem_placed.dcp"/>
+  <File Type="PWROPT-DCP" Name="CPUSystem_pwropt.dcp"/>
+  <File Type="POSTPLACE-PWROPT-DCP" Name="CPUSystem_postplace_pwropt.dcp"/>
+  <File Type="PHYSOPT-DCP" Name="CPUSystem_physopt.dcp"/>
+  <File Type="POSTROUTE-PHYSOPT-DCP" Name="CPUSystem_postroute_physopt.dcp"/>
+  <File Type="POSTROUTE-PHYSOPT-BLACKBOX-DCP" Name="CPUSystem_postroute_physopt_bb.dcp"/>
+  <File Type="BOOT-PDI-FILE" Name="CPUSystem_boot.pdi"/>
+  <File Type="PL-PDI-FILE" Name="CPUSystem_pld.pdi"/>
+  <FileSet Name="sources" Type="DesignSrcs" RelSrcDir="$PSRCDIR/sources_1" RelGenDir="$PGENDIR/sources_1">
+    <Filter Type="Srcs"/>
+    <File Path="$PSRCDIR/sources_1/imports/ExampleSubmission/AddressRegisterFile.v">
+      <FileInfo>
+        <Attr Name="ImportPath" Val="$PPRDIR/../hw2_final/ExampleSubmission/AddressRegisterFile.v"/>
+        <Attr Name="ImportTime" Val="1754216102"/>
+        <Attr Name="UsedIn" Val="synthesis"/>
+        <Attr Name="UsedIn" Val="implementation"/>
+        <Attr Name="UsedIn" Val="simulation"/>
+      </FileInfo>
+    </File>
+    <File Path="$PSRCDIR/sources_1/imports/ExampleSubmission/ArithmeticLogicUnit.v">
+      <FileInfo>
+        <Attr Name="ImportPath" Val="$PPRDIR/../hw2_final/ExampleSubmission/ArithmeticLogicUnit.v"/>
+        <Attr Name="ImportTime" Val="1754588692"/>
+        <Attr Name="UsedIn" Val="synthesis"/>
+        <Attr Name="UsedIn" Val="implementation"/>
+        <Attr Name="UsedIn" Val="simulation"/>
+      </FileInfo>
+    </File>
+    <File Path="$PSRCDIR/sources_1/imports/ExampleSubmission/ArithmeticLogicUnitSystem.v">
+      <FileInfo>
+        <Attr Name="ImportPath" Val="$PPRDIR/../hw2_final/ExampleSubmission/ArithmeticLogicUnitSystem.v"/>
+        <Attr Name="ImportTime" Val="1754216844"/>
+        <Attr Name="UsedIn" Val="synthesis"/>
+        <Attr Name="UsedIn" Val="implementation"/>
+        <Attr Name="UsedIn" Val="simulation"/>
+      </FileInfo>
+    </File>
+    <File Path="$PSRCDIR/sources_1/imports/ExampleSubmission/DataRegister.v">
+      <FileInfo>
+        <Attr Name="ImportPath" Val="$PPRDIR/../hw2_final/ExampleSubmission/DataRegister.v"/>
+        <Attr Name="ImportTime" Val="1754216355"/>
+        <Attr Name="UsedIn" Val="synthesis"/>
+        <Attr Name="UsedIn" Val="implementation"/>
+        <Attr Name="UsedIn" Val="simulation"/>
+      </FileInfo>
+    </File>
+    <File Path="$PSRCDIR/sources_1/imports/ExampleSubmission/InstructionRegister.v">
+      <FileInfo>
+        <Attr Name="ImportPath" Val="$PPRDIR/../hw2_final/ExampleSubmission/InstructionRegister.v"/>
+        <Attr Name="ImportTime" Val="1752334149"/>
+        <Attr Name="UsedIn" Val="synthesis"/>
+        <Attr Name="UsedIn" Val="implementation"/>
+        <Attr Name="UsedIn" Val="simulation"/>
+      </FileInfo>
+    </File>
+    <File Path="$PSRCDIR/sources_1/imports/ExampleSubmission/Memory.v">
+      <FileInfo>
+        <Attr Name="ImportPath" Val="$PPRDIR/../hw2_final/ExampleSubmission/Memory.v"/>
+        <Attr Name="ImportTime" Val="1709980322"/>
+        <Attr Name="UsedIn" Val="synthesis"/>
+        <Attr Name="UsedIn" Val="implementation"/>
+        <Attr Name="UsedIn" Val="simulation"/>
+      </FileInfo>
+    </File>
+    <File Path="$PSRCDIR/sources_1/imports/ExampleSubmission/Register16bit.v">
+      <FileInfo>
+        <Attr Name="ImportPath" Val="$PPRDIR/../hw2_final/ExampleSubmission/Register16bit.v"/>
+        <Attr Name="ImportTime" Val="1754216163"/>
+        <Attr Name="UsedIn" Val="synthesis"/>
+        <Attr Name="UsedIn" Val="implementation"/>
+        <Attr Name="UsedIn" Val="simulation"/>
+      </FileInfo>
+    </File>
+    <File Path="$PSRCDIR/sources_1/imports/ExampleSubmission/Register32bit.v">
+      <FileInfo>
+        <Attr Name="ImportPath" Val="$PPRDIR/../hw2_final/ExampleSubmission/Register32bit.v"/>
+        <Attr Name="ImportTime" Val="1754216210"/>
+        <Attr Name="UsedIn" Val="synthesis"/>
+        <Attr Name="UsedIn" Val="implementation"/>
+        <Attr Name="UsedIn" Val="simulation"/>
+      </FileInfo>
+    </File>
+    <File Path="$PSRCDIR/sources_1/imports/ExampleSubmission/RegisterFile.v">
+      <FileInfo>
+        <Attr Name="ImportPath" Val="$PPRDIR/../hw2_final/ExampleSubmission/RegisterFile.v"/>
+        <Attr Name="ImportTime" Val="1754216277"/>
+        <Attr Name="UsedIn" Val="synthesis"/>
+        <Attr Name="UsedIn" Val="implementation"/>
+        <Attr Name="UsedIn" Val="simulation"/>
+      </FileInfo>
+    </File>
+    <File Path="$PSRCDIR/sources_1/imports/ExampleSubmission/CPUSystem.v">
+      <FileInfo>
+        <Attr Name="ImportPath" Val="$PPRDIR/../hw2_final/ExampleSubmission/CPUSystem.v"/>
+        <Attr Name="ImportTime" Val="1754727707"/>
+        <Attr Name="UsedIn" Val="synthesis"/>
+        <Attr Name="UsedIn" Val="implementation"/>
+        <Attr Name="UsedIn" Val="simulation"/>
+      </FileInfo>
+    </File>
+    <File Path="$PSRCDIR/sources_1/imports/ExampleSubmission/Helper.v">
+      <FileInfo>
+        <Attr Name="AutoDisabled" Val="1"/>
+        <Attr Name="ImportPath" Val="$PPRDIR/../hw2_final/ExampleSubmission/Helper.v"/>
+        <Attr Name="ImportTime" Val="1753855632"/>
+        <Attr Name="UsedIn" Val="synthesis"/>
+        <Attr Name="UsedIn" Val="implementation"/>
+        <Attr Name="UsedIn" Val="simulation"/>
+      </FileInfo>
+    </File>
+    <File Path="$PSRCDIR/sources_1/imports/ExampleSubmission/RAM.mem">
+      <FileInfo>
+        <Attr Name="ImportPath" Val="$PPRDIR/../hw2_final/ExampleSubmission/RAM.mem"/>
+        <Attr Name="ImportTime" Val="1746407650"/>
+        <Attr Name="UsedIn" Val="synthesis"/>
+        <Attr Name="UsedIn" Val="simulation"/>
+      </FileInfo>
+    </File>
+    <Config>
+      <Option Name="DesignMode" Val="RTL"/>
+      <Option Name="TopModule" Val="CPUSystem"/>
+      <Option Name="TopAutoSet" Val="TRUE"/>
+    </Config>
+  </FileSet>
+  <FileSet Name="constrs_in" Type="Constrs" RelSrcDir="$PSRCDIR/constrs_1" RelGenDir="$PGENDIR/constrs_1">
+    <Filter Type="Constrs"/>
+    <Config>
+      <Option Name="ConstrsType" Val="XDC"/>
+    </Config>
+  </FileSet>
+  <FileSet Name="utils" Type="Utils" RelSrcDir="$PSRCDIR/utils_1" RelGenDir="$PGENDIR/utils_1">
+    <Filter Type="Utils"/>
+    <File Path="$PSRCDIR/utils_1/imports/synth_1/CPUSystem.dcp">
+      <FileInfo>
+        <Attr Name="UsedIn" Val="synthesis"/>
+        <Attr Name="UsedIn" Val="implementation"/>
+        <Attr Name="UsedInSteps" Val="synth_1"/>
+        <Attr Name="AutoDcp" Val="1"/>
+      </FileInfo>
+    </File>
+    <Config>
+      <Option Name="TopAutoSet" Val="TRUE"/>
+    </Config>
+  </FileSet>
+  <Strategy Version="1" Minor="2">
+    <StratHandle Name="Vivado Implementation Defaults" Flow="Vivado Implementation 2024"/>
+    <Step Id="init_design"/>
+    <Step Id="opt_design"/>
+    <Step Id="power_opt_design"/>
+    <Step Id="place_design"/>
+    <Step Id="post_place_power_opt_design"/>
+    <Step Id="phys_opt_design"/>
+    <Step Id="route_design"/>
+    <Step Id="post_route_phys_opt_design"/>
+    <Step Id="write_bitstream"/>
+    <Step Id="write_device_image"/>
+  </Strategy>
+</GenRun>

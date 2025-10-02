@@ -1,0 +1,1 @@
+-top "SC_tb" -snapshot "sc_sym" -debug "typical" 

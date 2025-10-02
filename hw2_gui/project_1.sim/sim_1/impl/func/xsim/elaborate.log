@@ -1,0 +1,28 @@
+Vivado Simulator v2024.2.0
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
+Running: /tools/Xilinx/Vivado/2024.2/bin/unwrapped/lnx64.o/xelab --incr --debug typical --relax --mt 8 -L xil_defaultlib -L unisims_ver -L secureip --snapshot CPUSystemSimulation_Factorial_func_impl xil_defaultlib.CPUSystemSimulation_Factorial xil_defaultlib.glbl -log elaborate.log 
+Using 8 slave threads.
+Starting static elaboration
+Pass Through NonSizing Optimizer
+ERROR: [VRFC 10-2991] 'ALUSys' is not declared under prefix 'CPUSys' [/home/sabyr/Documents/comp_org/hw2_gui/project_1.srcs/sim_1/imports/ExampleSubmission/CPUSystemSimulation_Factorial.v:37]
+ERROR: [VRFC 10-2991] 'ALUSys' is not declared under prefix 'CPUSys' [/home/sabyr/Documents/comp_org/hw2_gui/project_1.srcs/sim_1/imports/ExampleSubmission/CPUSystemSimulation_Factorial.v:38]
+ERROR: [VRFC 10-2991] 'ALUSys' is not declared under prefix 'CPUSys' [/home/sabyr/Documents/comp_org/hw2_gui/project_1.srcs/sim_1/imports/ExampleSubmission/CPUSystemSimulation_Factorial.v:39]
+ERROR: [VRFC 10-2991] 'ALUSys' is not declared under prefix 'CPUSys' [/home/sabyr/Documents/comp_org/hw2_gui/project_1.srcs/sim_1/imports/ExampleSubmission/CPUSystemSimulation_Factorial.v:40]
+ERROR: [VRFC 10-2991] 'ALUSys' is not declared under prefix 'CPUSys' [/home/sabyr/Documents/comp_org/hw2_gui/project_1.srcs/sim_1/imports/ExampleSubmission/CPUSystemSimulation_Factorial.v:41]
+ERROR: [VRFC 10-2991] 'ALUSys' is not declared under prefix 'CPUSys' [/home/sabyr/Documents/comp_org/hw2_gui/project_1.srcs/sim_1/imports/ExampleSubmission/CPUSystemSimulation_Factorial.v:42]
+ERROR: [VRFC 10-2991] 'ALUSys' is not declared under prefix 'CPUSys' [/home/sabyr/Documents/comp_org/hw2_gui/project_1.srcs/sim_1/imports/ExampleSubmission/CPUSystemSimulation_Factorial.v:43]
+ERROR: [VRFC 10-2991] 'ALUSys' is not declared under prefix 'CPUSys' [/home/sabyr/Documents/comp_org/hw2_gui/project_1.srcs/sim_1/imports/ExampleSubmission/CPUSystemSimulation_Factorial.v:44]
+ERROR: [VRFC 10-2991] 'ALUSys' is not declared under prefix 'CPUSys' [/home/sabyr/Documents/comp_org/hw2_gui/project_1.srcs/sim_1/imports/ExampleSubmission/CPUSystemSimulation_Factorial.v:45]
+ERROR: [VRFC 10-2991] 'ALUSys' is not declared under prefix 'CPUSys' [/home/sabyr/Documents/comp_org/hw2_gui/project_1.srcs/sim_1/imports/ExampleSubmission/CPUSystemSimulation_Factorial.v:46]
+ERROR: [VRFC 10-2991] 'ALUSys' is not declared under prefix 'CPUSys' [/home/sabyr/Documents/comp_org/hw2_gui/project_1.srcs/sim_1/imports/ExampleSubmission/CPUSystemSimulation_Factorial.v:47]
+ERROR: [VRFC 10-2991] 'ALUSys' is not declared under prefix 'CPUSys' [/home/sabyr/Documents/comp_org/hw2_gui/project_1.srcs/sim_1/imports/ExampleSubmission/CPUSystemSimulation_Factorial.v:48]
+ERROR: [VRFC 10-2991] 'ALUSys' is not declared under prefix 'CPUSys' [/home/sabyr/Documents/comp_org/hw2_gui/project_1.srcs/sim_1/imports/ExampleSubmission/CPUSystemSimulation_Factorial.v:49]
+ERROR: [VRFC 10-2991] 'ALUSys' is not declared under prefix 'CPUSys' [/home/sabyr/Documents/comp_org/hw2_gui/project_1.srcs/sim_1/imports/ExampleSubmission/CPUSystemSimulation_Factorial.v:50]
+ERROR: [VRFC 10-2991] 'ALUSys' is not declared under prefix 'CPUSys' [/home/sabyr/Documents/comp_org/hw2_gui/project_1.srcs/sim_1/imports/ExampleSubmission/CPUSystemSimulation_Factorial.v:57]
+ERROR: [VRFC 10-2991] 'ALUSys' is not declared under prefix 'CPUSys' [/home/sabyr/Documents/comp_org/hw2_gui/project_1.srcs/sim_1/imports/ExampleSubmission/CPUSystemSimulation_Factorial.v:58]
+ERROR: [VRFC 10-2991] 'ALUSys' is not declared under prefix 'CPUSys' [/home/sabyr/Documents/comp_org/hw2_gui/project_1.srcs/sim_1/imports/ExampleSubmission/CPUSystemSimulation_Factorial.v:59]
+ERROR: [VRFC 10-2991] 'ALUSys' is not declared under prefix 'CPUSys' [/home/sabyr/Documents/comp_org/hw2_gui/project_1.srcs/sim_1/imports/ExampleSubmission/CPUSystemSimulation_Factorial.v:60]
+ERROR: [VRFC 10-2991] 'ALUSys' is not declared under prefix 'CPUSys' [/home/sabyr/Documents/comp_org/hw2_gui/project_1.srcs/sim_1/imports/ExampleSubmission/CPUSystemSimulation_Factorial.v:67]
+INFO: [#UNDEF] Sorry, too many errors..
+ERROR: [XSIM 43-3322] Static elaboration of top level Verilog design unit(s) in library work failed.

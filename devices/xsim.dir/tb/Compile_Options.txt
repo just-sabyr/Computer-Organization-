@@ -1,0 +1,1 @@
+-top "binary_counter_with_parallel_load_test" -snapshot "tb" -debug "typical" 

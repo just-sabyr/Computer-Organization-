@@ -1,0 +1,56 @@
+------------------------------------
+CPUSystem Simulation Started
+[PASS] Test No: 1, Component: R2, Actual Value: 0x77777777, Expected Value: 0x77777777
+[PASS] Test No: 1, Component: R2, Actual Value: 0x00000000, Expected Value: 0x00000000
+[PASS] Test No: 2, Component: Opcode, Actual Value: 0x00000019, Expected Value: 0x00000019
+[PASS] Test No: 2, Component: R1, Actual Value: 0x00000001, Expected Value: 0x00000001
+[PASS] Test No: 2, Component: Z, Actual Value: 0x00000000, Expected Value: 0x00000000
+[PASS] Test No: 3, Component: S4, Actual Value: 0x00000001, Expected Value: 0x00000001
+[PASS] Test No: 3, Component: R1, Actual Value: 0x00000001, Expected Value: 0x00000001
+[PASS] Test No: 3, Component: R2, Actual Value: 0x00000000, Expected Value: 0x00000000
+[PASS] Test No: 3, Component: Z, Actual Value: 0x00000001, Expected Value: 0x00000001
+[PASS] Test No: 4, Component: Opcode, Actual Value: 0x0000001e, Expected Value: 0x0000001e
+[PASS] Test No: 4, Component: DROut, Actual Value: 0x00000600, Expected Value: 0x00000600
+[PASS] Test No: 4, Component: R3, Actual Value: 0x00000600, Expected Value: 0x00000600
+[PASS] Test No: 4, Component: AR, Actual Value: 0x00000001, Expected Value: 0x00000001
+[PASS] Test No: 5, Component: Opcode, Actual Value: 0x0000001f, Expected Value: 0x0000001f
+[PASS] Test No: 5, Component: DROut, Actual Value: 0x06000a08, Expected Value: 0x06000a08
+[PASS] Test No: 5, Component: R3, Actual Value: 0x06000a08, Expected Value: 0x06000a08
+[PASS] Test No: 5, Component: AR, Actual Value: 0x00000003, Expected Value: 0x00000003
+------------------------------------
+CPUSystem Simulation Started
+------------------------------------
+CPUSystem Simulation Started
+------------------------------------
+CPUSystem Simulation Started
+------------------------------------
+CPUSystem Simulation Started
+------------------------------------
+CPUSystem Simulation Started
+[PASS] Test No: 1, Component: R2, Actual Value: 0x77777777, Expected Value: 0x77777777
+[PASS] Test No: 1, Component: R2, Actual Value: 0x00000000, Expected Value: 0x00000000
+[PASS] Test No: 2, Component: Opcode, Actual Value: 0x00000019, Expected Value: 0x00000019
+[PASS] Test No: 2, Component: R1, Actual Value: 0x00000001, Expected Value: 0x00000001
+[PASS] Test No: 2, Component: Z, Actual Value: 0x00000000, Expected Value: 0x00000000
+[PASS] Test No: 3, Component: S4, Actual Value: 0x00000001, Expected Value: 0x00000001
+[PASS] Test No: 3, Component: R1, Actual Value: 0x00000001, Expected Value: 0x00000001
+[PASS] Test No: 3, Component: R2, Actual Value: 0x00000000, Expected Value: 0x00000000
+[PASS] Test No: 3, Component: Z, Actual Value: 0x00000001, Expected Value: 0x00000001
+[PASS] Test No: 4, Component: Opcode, Actual Value: 0x0000001e, Expected Value: 0x0000001e
+[PASS] Test No: 4, Component: DROut, Actual Value: 0x00000600, Expected Value: 0x00000600
+[PASS] Test No: 4, Component: R3, Actual Value: 0x00000600, Expected Value: 0x00000600
+[PASS] Test No: 4, Component: AR, Actual Value: 0x00000001, Expected Value: 0x00000001
+[PASS] Test No: 5, Component: Opcode, Actual Value: 0x0000001f, Expected Value: 0x0000001f
+[FAIL] Test No: 5, Component: DROut, Actual Value: 0x0006000a, Expected Value: 0x06000a08
+[FAIL] Test No: 5, Component: R3, Actual Value: 0x0006000a, Expected Value: 0x06000a08
+[FAIL] Test No: 5, Component: AR, Actual Value: 0x00000002, Expected Value: 0x00000003
+------------------------------------
+CPUSystem Simulation Started
+------------------------------------
+CPUSystem Simulation Started
+------------------------------------
+CPUSystem Simulation Started
+------------------------------------
+CPUSystem Simulation Started
+------------------------------------
+CPUSystem Simulation Started

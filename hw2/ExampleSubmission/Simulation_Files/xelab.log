@@ -1,0 +1,26 @@
+Vivado Simulator v2024.2.0
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
+Running: /tools/Xilinx/Vivado/2024.2/bin/unwrapped/lnx64.o/xelab -top CPUSystemSimulation_Factorial -snapshot cpusyssim -debug typical 
+Multi-threading is on. Using 6 slave threads.
+Starting static elaboration
+Pass Through NonSizing Optimizer
+Completed static elaboration
+Starting simulation data flow analysis
+Completed simulation data flow analysis
+Time Resolution for simulation is 1ps
+Compiling module work.CrystalOscillator
+Compiling module work.ResetGenerator
+Compiling module work.Register32bit
+Compiling module work.RegisterFile
+Compiling module work.Register16bit
+Compiling module work.AddressRegisterFile
+Compiling module work.Memory
+Compiling module work.InstructionRegister
+Compiling module work.DataRegister
+Compiling module work.ArithmeticLogicUnit
+Compiling module work.ArithmeticLogicUnitSystem
+Compiling module work.CPUSystem
+Compiling module work.FileOperation
+Compiling module work.CPUSystemSimulation_Factorial
+Built simulation snapshot cpusyssim

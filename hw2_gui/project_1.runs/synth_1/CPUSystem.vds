@@ -1,0 +1,369 @@
+#-----------------------------------------------------------
+# Vivado v2024.2 (64-bit)
+# SW Build 5239630 on Fri Nov 08 22:34:34 MST 2024
+# IP Build 5239520 on Sun Nov 10 16:12:51 MST 2024
+# SharedData Build 5239561 on Fri Nov 08 14:39:27 MST 2024
+# Start of session at: Sun Aug 10 14:51:38 2025
+# Process ID         : 116095
+# Current directory  : /home/sabyr/Documents/comp_org/hw2_gui/project_1.runs/synth_1
+# Command line       : vivado -log CPUSystem.vds -product Vivado -mode batch -messageDb vivado.pb -notrace -source CPUSystem.tcl
+# Log file           : /home/sabyr/Documents/comp_org/hw2_gui/project_1.runs/synth_1/CPUSystem.vds
+# Journal file       : /home/sabyr/Documents/comp_org/hw2_gui/project_1.runs/synth_1/vivado.jou
+# Running On         : ASUS
+# Platform           : Ubuntu
+# Operating System   : Ubuntu 22.04.5 LTS
+# Processor Detail   : 11th Gen Intel(R) Core(TM) i5-1135G7 @ 2.40GHz
+# CPU Frequency      : 828.603 MHz
+# CPU Physical cores : 4
+# CPU Logical cores  : 8
+# Host memory        : 8008 MB
+# Swap memory        : 2147 MB
+# Total Virtual      : 10155 MB
+# Available Virtual  : 2452 MB
+#-----------------------------------------------------------
+source CPUSystem.tcl -notrace
+Command: read_checkpoint -auto_incremental -incremental /home/sabyr/Documents/comp_org/hw2_gui/project_1.srcs/utils_1/imports/synth_1/CPUSystem.dcp
+INFO: [Vivado 12-5825] Read reference checkpoint from /home/sabyr/Documents/comp_org/hw2_gui/project_1.srcs/utils_1/imports/synth_1/CPUSystem.dcp for incremental synthesis
+INFO: [Vivado 12-7989] Please ensure there are no constraint changes
+Command: synth_design -top CPUSystem -part xc7a100tcsg324-1
+Starting synth_design
+Attempting to get a license for feature 'Synthesis' and/or device 'xc7a100t'
+INFO: [Common 17-349] Got license for feature 'Synthesis' and/or device 'xc7a100t'
+INFO: [Designutils 20-5440] No compile time benefit to using incremental synthesis; A full resynthesis will be run
+INFO: [Designutils 20-4379] Flow is switching to default flow due to incremental criteria not met. If you would like to alter this behaviour and have the flow terminate instead, please set the following parameter config_implementation {autoIncr.Synth.RejectBehavior Terminate}
+INFO: [Synth 8-7079] Multithreading enabled for synth_design using a maximum of 7 processes.
+INFO: [Synth 8-7078] Launching helper process for spawning children vivado processes
+INFO: [Synth 8-7075] Helper process launched with PID 116182
+---------------------------------------------------------------------------------
+Starting Synthesize : Time (s): cpu = 00:00:04 ; elapsed = 00:00:04 . Memory (MB): peak = 1744.336 ; gain = 340.828 ; free physical = 138 ; free virtual = 1704
+---------------------------------------------------------------------------------
+INFO: [Synth 8-6157] synthesizing module 'CPUSystem' [/home/sabyr/Documents/comp_org/hw2_gui/project_1.srcs/sources_1/imports/ExampleSubmission/CPUSystem.v:8]
+INFO: [Synth 8-6157] synthesizing module 'ArithmeticLogicUnitSystem' [/home/sabyr/Documents/comp_org/hw2_gui/project_1.srcs/sources_1/imports/ExampleSubmission/ArithmeticLogicUnitSystem.v:8]
+INFO: [Synth 8-6157] synthesizing module 'RegisterFile' [/home/sabyr/Documents/comp_org/hw2_gui/project_1.srcs/sources_1/imports/ExampleSubmission/RegisterFile.v:3]
+INFO: [Synth 8-6157] synthesizing module 'Register32bit' [/home/sabyr/Documents/comp_org/hw2_gui/project_1.srcs/sources_1/imports/ExampleSubmission/Register32bit.v:3]
+INFO: [Synth 8-6155] done synthesizing module 'Register32bit' (0#1) [/home/sabyr/Documents/comp_org/hw2_gui/project_1.srcs/sources_1/imports/ExampleSubmission/Register32bit.v:3]
+INFO: [Synth 8-6155] done synthesizing module 'RegisterFile' (0#1) [/home/sabyr/Documents/comp_org/hw2_gui/project_1.srcs/sources_1/imports/ExampleSubmission/RegisterFile.v:3]
+INFO: [Synth 8-6157] synthesizing module 'AddressRegisterFile' [/home/sabyr/Documents/comp_org/hw2_gui/project_1.srcs/sources_1/imports/ExampleSubmission/AddressRegisterFile.v:3]
+INFO: [Synth 8-6157] synthesizing module 'Register16bit' [/home/sabyr/Documents/comp_org/hw2_gui/project_1.srcs/sources_1/imports/ExampleSubmission/Register16bit.v:3]
+INFO: [Synth 8-6155] done synthesizing module 'Register16bit' (0#1) [/home/sabyr/Documents/comp_org/hw2_gui/project_1.srcs/sources_1/imports/ExampleSubmission/Register16bit.v:3]
+INFO: [Synth 8-6155] done synthesizing module 'AddressRegisterFile' (0#1) [/home/sabyr/Documents/comp_org/hw2_gui/project_1.srcs/sources_1/imports/ExampleSubmission/AddressRegisterFile.v:3]
+INFO: [Synth 8-6157] synthesizing module 'Memory' [/home/sabyr/Documents/comp_org/hw2_gui/project_1.srcs/sources_1/imports/ExampleSubmission/Memory.v:8]
+INFO: [Synth 8-3876] $readmem data file 'RAM.mem' is read successfully [/home/sabyr/Documents/comp_org/hw2_gui/project_1.srcs/sources_1/imports/ExampleSubmission/Memory.v:19]
+INFO: [Synth 8-6155] done synthesizing module 'Memory' (0#1) [/home/sabyr/Documents/comp_org/hw2_gui/project_1.srcs/sources_1/imports/ExampleSubmission/Memory.v:8]
+INFO: [Synth 8-6157] synthesizing module 'InstructionRegister' [/home/sabyr/Documents/comp_org/hw2_gui/project_1.srcs/sources_1/imports/ExampleSubmission/InstructionRegister.v:3]
+INFO: [Synth 8-6155] done synthesizing module 'InstructionRegister' (0#1) [/home/sabyr/Documents/comp_org/hw2_gui/project_1.srcs/sources_1/imports/ExampleSubmission/InstructionRegister.v:3]
+INFO: [Synth 8-6157] synthesizing module 'DataRegister' [/home/sabyr/Documents/comp_org/hw2_gui/project_1.srcs/sources_1/imports/ExampleSubmission/DataRegister.v:3]
+INFO: [Synth 8-6155] done synthesizing module 'DataRegister' (0#1) [/home/sabyr/Documents/comp_org/hw2_gui/project_1.srcs/sources_1/imports/ExampleSubmission/DataRegister.v:3]
+INFO: [Synth 8-6157] synthesizing module 'ArithmeticLogicUnit' [/home/sabyr/Documents/comp_org/hw2_gui/project_1.srcs/sources_1/imports/ExampleSubmission/ArithmeticLogicUnit.v:19]
+INFO: [Synth 8-6155] done synthesizing module 'ArithmeticLogicUnit' (0#1) [/home/sabyr/Documents/comp_org/hw2_gui/project_1.srcs/sources_1/imports/ExampleSubmission/ArithmeticLogicUnit.v:19]
+INFO: [Synth 8-6155] done synthesizing module 'ArithmeticLogicUnitSystem' (0#1) [/home/sabyr/Documents/comp_org/hw2_gui/project_1.srcs/sources_1/imports/ExampleSubmission/ArithmeticLogicUnitSystem.v:8]
+INFO: [Synth 8-155] case statement is not full and has no default [/home/sabyr/Documents/comp_org/hw2_gui/project_1.srcs/sources_1/imports/ExampleSubmission/CPUSystem.v:702]
+INFO: [Synth 8-6155] done synthesizing module 'CPUSystem' (0#1) [/home/sabyr/Documents/comp_org/hw2_gui/project_1.srcs/sources_1/imports/ExampleSubmission/CPUSystem.v:8]
+WARNING: [Synth 8-7129] Port I[31] in module AddressRegisterFile is either unconnected or has no load
+WARNING: [Synth 8-7129] Port I[30] in module AddressRegisterFile is either unconnected or has no load
+WARNING: [Synth 8-7129] Port I[29] in module AddressRegisterFile is either unconnected or has no load
+WARNING: [Synth 8-7129] Port I[28] in module AddressRegisterFile is either unconnected or has no load
+WARNING: [Synth 8-7129] Port I[27] in module AddressRegisterFile is either unconnected or has no load
+WARNING: [Synth 8-7129] Port I[26] in module AddressRegisterFile is either unconnected or has no load
+WARNING: [Synth 8-7129] Port I[25] in module AddressRegisterFile is either unconnected or has no load
+WARNING: [Synth 8-7129] Port I[24] in module AddressRegisterFile is either unconnected or has no load
+WARNING: [Synth 8-7129] Port I[23] in module AddressRegisterFile is either unconnected or has no load
+WARNING: [Synth 8-7129] Port I[22] in module AddressRegisterFile is either unconnected or has no load
+WARNING: [Synth 8-7129] Port I[21] in module AddressRegisterFile is either unconnected or has no load
+WARNING: [Synth 8-7129] Port I[20] in module AddressRegisterFile is either unconnected or has no load
+WARNING: [Synth 8-7129] Port I[19] in module AddressRegisterFile is either unconnected or has no load
+WARNING: [Synth 8-7129] Port I[18] in module AddressRegisterFile is either unconnected or has no load
+WARNING: [Synth 8-7129] Port I[17] in module AddressRegisterFile is either unconnected or has no load
+WARNING: [Synth 8-7129] Port I[16] in module AddressRegisterFile is either unconnected or has no load
+---------------------------------------------------------------------------------
+Finished Synthesize : Time (s): cpu = 00:00:05 ; elapsed = 00:00:06 . Memory (MB): peak = 1854.305 ; gain = 450.797 ; free physical = 145 ; free virtual = 1595
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Constraint Validation : Time (s): cpu = 00:00:06 ; elapsed = 00:00:06 . Memory (MB): peak = 1869.148 ; gain = 465.641 ; free physical = 134 ; free virtual = 1603
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Loading Part and Timing Information
+---------------------------------------------------------------------------------
+Loading part: xc7a100tcsg324-1
+INFO: [Device 21-403] Loading part xc7a100tcsg324-1
+---------------------------------------------------------------------------------
+Finished Loading Part and Timing Information : Time (s): cpu = 00:00:06 ; elapsed = 00:00:06 . Memory (MB): peak = 1877.152 ; gain = 473.645 ; free physical = 132 ; free virtual = 1601
+---------------------------------------------------------------------------------
+WARNING: [Synth 8-327] inferring latch for variable 'Opcode_reg' [/home/sabyr/Documents/comp_org/hw2_gui/project_1.srcs/sources_1/imports/ExampleSubmission/CPUSystem.v:417]
+WARNING: [Synth 8-327] inferring latch for variable 'SrcReg1_reg' [/home/sabyr/Documents/comp_org/hw2_gui/project_1.srcs/sources_1/imports/ExampleSubmission/CPUSystem.v:422]
+WARNING: [Synth 8-327] inferring latch for variable 'RF_OutASel_reg' [/home/sabyr/Documents/comp_org/hw2_gui/project_1.srcs/sources_1/imports/ExampleSubmission/CPUSystem.v:91]
+WARNING: [Synth 8-327] inferring latch for variable 'RF_OutBSel_reg' [/home/sabyr/Documents/comp_org/hw2_gui/project_1.srcs/sources_1/imports/ExampleSubmission/CPUSystem.v:356]
+WARNING: [Synth 8-327] inferring latch for variable 'RF_FunSel_reg' [/home/sabyr/Documents/comp_org/hw2_gui/project_1.srcs/sources_1/imports/ExampleSubmission/CPUSystem.v:99]
+WARNING: [Synth 8-327] inferring latch for variable 'RegSel_reg' [/home/sabyr/Documents/comp_org/hw2_gui/project_1.srcs/sources_1/imports/ExampleSubmission/CPUSystem.v:419]
+WARNING: [Synth 8-327] inferring latch for variable 'DestReg_reg' [/home/sabyr/Documents/comp_org/hw2_gui/project_1.srcs/sources_1/imports/ExampleSubmission/CPUSystem.v:421]
+WARNING: [Synth 8-327] inferring latch for variable 'ALU_FunSel_reg' [/home/sabyr/Documents/comp_org/hw2_gui/project_1.srcs/sources_1/imports/ExampleSubmission/CPUSystem.v:93]
+WARNING: [Synth 8-327] inferring latch for variable 'ARF_OutCSel_reg' [/home/sabyr/Documents/comp_org/hw2_gui/project_1.srcs/sources_1/imports/ExampleSubmission/CPUSystem.v:96]
+WARNING: [Synth 8-327] inferring latch for variable 'ARF_OutDSel_reg' [/home/sabyr/Documents/comp_org/hw2_gui/project_1.srcs/sources_1/imports/ExampleSubmission/CPUSystem.v:304]
+WARNING: [Synth 8-327] inferring latch for variable 'ARF_FunSel_reg' [/home/sabyr/Documents/comp_org/hw2_gui/project_1.srcs/sources_1/imports/ExampleSubmission/CPUSystem.v:146]
+WARNING: [Synth 8-327] inferring latch for variable 'IR_LH_reg' [/home/sabyr/Documents/comp_org/hw2_gui/project_1.srcs/sources_1/imports/ExampleSubmission/CPUSystem.v:361]
+WARNING: [Synth 8-327] inferring latch for variable 'MuxASel_reg' [/home/sabyr/Documents/comp_org/hw2_gui/project_1.srcs/sources_1/imports/ExampleSubmission/CPUSystem.v:94]
+WARNING: [Synth 8-327] inferring latch for variable 'MuxBSel_reg' [/home/sabyr/Documents/comp_org/hw2_gui/project_1.srcs/sources_1/imports/ExampleSubmission/CPUSystem.v:145]
+WARNING: [Synth 8-327] inferring latch for variable 'MuxCSel_reg' [/home/sabyr/Documents/comp_org/hw2_gui/project_1.srcs/sources_1/imports/ExampleSubmission/CPUSystem.v:364]
+WARNING: [Synth 8-327] inferring latch for variable 'DR_FunSel_reg' [/home/sabyr/Documents/comp_org/hw2_gui/project_1.srcs/sources_1/imports/ExampleSubmission/CPUSystem.v:305]
+WARNING: [Synth 8-327] inferring latch for variable 'MuxDSel_reg' [/home/sabyr/Documents/comp_org/hw2_gui/project_1.srcs/sources_1/imports/ExampleSubmission/CPUSystem.v:92]
+WARNING: [Synth 8-327] inferring latch for variable 'SrcReg2_reg' [/home/sabyr/Documents/comp_org/hw2_gui/project_1.srcs/sources_1/imports/ExampleSubmission/CPUSystem.v:423]
+---------------------------------------------------------------------------------
+Finished RTL Optimization Phase 2 : Time (s): cpu = 00:00:10 ; elapsed = 00:00:08 . Memory (MB): peak = 1912.152 ; gain = 508.645 ; free physical = 161 ; free virtual = 1617
+---------------------------------------------------------------------------------
+No constraint files found.
+---------------------------------------------------------------------------------
+Start RTL Component Statistics 
+---------------------------------------------------------------------------------
+Detailed RTL Component Info : 
++---Adders : 
+	   3 Input   33 Bit       Adders := 3     
+	   2 Input   32 Bit       Adders := 16    
+	   3 Input   17 Bit       Adders := 3     
+	   2 Input   16 Bit       Adders := 6     
++---XORs : 
+	   2 Input     32 Bit         XORs := 1     
+	   2 Input     16 Bit         XORs := 1     
++---Registers : 
+	               32 Bit    Registers := 1     
+	               16 Bit    Registers := 1     
+	               12 Bit    Registers := 1     
+	                1 Bit    Registers := 2     
++---RAMs : 
+	             512K Bit	(65536 X 8 bit)          RAMs := 1     
++---Muxes : 
+	   4 Input   32 Bit        Muxes := 3     
+	   2 Input   32 Bit        Muxes := 1     
+	   4 Input   16 Bit        Muxes := 5     
+	   2 Input   16 Bit        Muxes := 2     
+	   2 Input   12 Bit        Muxes := 1     
+	   4 Input    8 Bit        Muxes := 1     
+	   8 Input    5 Bit        Muxes := 1     
+	   2 Input    4 Bit        Muxes := 7     
+	   4 Input    4 Bit        Muxes := 2     
+	   3 Input    4 Bit        Muxes := 1     
+	   4 Input    3 Bit        Muxes := 2     
+	   2 Input    3 Bit        Muxes := 5     
+	   3 Input    3 Bit        Muxes := 1     
+	   2 Input    2 Bit        Muxes := 18    
+	   4 Input    2 Bit        Muxes := 3     
+	   3 Input    2 Bit        Muxes := 1     
+	  32 Input    1 Bit        Muxes := 1     
+	   5 Input    1 Bit        Muxes := 1     
+	   2 Input    1 Bit        Muxes := 73    
+	   4 Input    1 Bit        Muxes := 4     
+	   3 Input    1 Bit        Muxes := 12    
+	  17 Input    1 Bit        Muxes := 1     
+---------------------------------------------------------------------------------
+Finished RTL Component Statistics 
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Part Resource Summary
+---------------------------------------------------------------------------------
+Part Resources:
+DSPs: 240 (col length:80)
+BRAMs: 270 (col length: RAMB18 80 RAMB36 40)
+---------------------------------------------------------------------------------
+Finished Part Resource Summary
+---------------------------------------------------------------------------------
+No constraint files found.
+---------------------------------------------------------------------------------
+Start Cross Boundary and Area Optimization
+---------------------------------------------------------------------------------
+WARNING: [Synth 8-7080] Parallel synthesis criteria is not met
+WARNING: [Synth 8-7129] Port I[31] in module AddressRegisterFile is either unconnected or has no load
+WARNING: [Synth 8-7129] Port I[30] in module AddressRegisterFile is either unconnected or has no load
+WARNING: [Synth 8-7129] Port I[29] in module AddressRegisterFile is either unconnected or has no load
+WARNING: [Synth 8-7129] Port I[28] in module AddressRegisterFile is either unconnected or has no load
+WARNING: [Synth 8-7129] Port I[27] in module AddressRegisterFile is either unconnected or has no load
+WARNING: [Synth 8-7129] Port I[26] in module AddressRegisterFile is either unconnected or has no load
+WARNING: [Synth 8-7129] Port I[25] in module AddressRegisterFile is either unconnected or has no load
+WARNING: [Synth 8-7129] Port I[24] in module AddressRegisterFile is either unconnected or has no load
+WARNING: [Synth 8-7129] Port I[23] in module AddressRegisterFile is either unconnected or has no load
+WARNING: [Synth 8-7129] Port I[22] in module AddressRegisterFile is either unconnected or has no load
+WARNING: [Synth 8-7129] Port I[21] in module AddressRegisterFile is either unconnected or has no load
+WARNING: [Synth 8-7129] Port I[20] in module AddressRegisterFile is either unconnected or has no load
+WARNING: [Synth 8-7129] Port I[19] in module AddressRegisterFile is either unconnected or has no load
+WARNING: [Synth 8-7129] Port I[18] in module AddressRegisterFile is either unconnected or has no load
+WARNING: [Synth 8-7129] Port I[17] in module AddressRegisterFile is either unconnected or has no load
+WARNING: [Synth 8-7129] Port I[16] in module AddressRegisterFile is either unconnected or has no load
+CRITICAL WARNING: [Synth 8-6859] multi-driven net on pin Q with 1st driver pin 'T_Reset_reg/Q' [/home/sabyr/Documents/comp_org/hw2_gui/project_1.srcs/sources_1/imports/ExampleSubmission/CPUSystem.v:382]
+CRITICAL WARNING: [Synth 8-6859] multi-driven net on pin Q with 2nd driver pin 'GND' [/home/sabyr/Documents/comp_org/hw2_gui/project_1.srcs/sources_1/imports/ExampleSubmission/CPUSystem.v:382]
+CRITICAL WARNING: [Synth 8-6858] multi-driven net Q is connected to at least one constant driver which has been preserved, other driver is ignored [/home/sabyr/Documents/comp_org/hw2_gui/project_1.srcs/sources_1/imports/ExampleSubmission/CPUSystem.v:382]
+WARNING: [Synth 8-3332] Sequential element (Opcode_reg[5]) is unused and will be removed from module CPUSystem.
+WARNING: [Synth 8-3332] Sequential element (Opcode_reg[4]) is unused and will be removed from module CPUSystem.
+WARNING: [Synth 8-3332] Sequential element (Opcode_reg[3]) is unused and will be removed from module CPUSystem.
+WARNING: [Synth 8-3332] Sequential element (Opcode_reg[2]) is unused and will be removed from module CPUSystem.
+WARNING: [Synth 8-3332] Sequential element (Opcode_reg[1]) is unused and will be removed from module CPUSystem.
+WARNING: [Synth 8-3332] Sequential element (Opcode_reg[0]) is unused and will be removed from module CPUSystem.
+WARNING: [Synth 8-3332] Sequential element (SrcReg1_reg[2]) is unused and will be removed from module CPUSystem.
+WARNING: [Synth 8-3332] Sequential element (SrcReg1_reg[1]) is unused and will be removed from module CPUSystem.
+WARNING: [Synth 8-3332] Sequential element (SrcReg1_reg[0]) is unused and will be removed from module CPUSystem.
+WARNING: [Synth 8-3332] Sequential element (RF_OutASel_reg[2]) is unused and will be removed from module CPUSystem.
+WARNING: [Synth 8-3332] Sequential element (RF_OutASel_reg[1]) is unused and will be removed from module CPUSystem.
+WARNING: [Synth 8-3332] Sequential element (RF_OutASel_reg[0]) is unused and will be removed from module CPUSystem.
+WARNING: [Synth 8-3332] Sequential element (RF_OutBSel_reg[2]) is unused and will be removed from module CPUSystem.
+WARNING: [Synth 8-3332] Sequential element (RF_OutBSel_reg[1]) is unused and will be removed from module CPUSystem.
+WARNING: [Synth 8-3332] Sequential element (RF_OutBSel_reg[0]) is unused and will be removed from module CPUSystem.
+WARNING: [Synth 8-3332] Sequential element (RF_FunSel_reg[2]) is unused and will be removed from module CPUSystem.
+WARNING: [Synth 8-3332] Sequential element (RF_FunSel_reg[1]) is unused and will be removed from module CPUSystem.
+WARNING: [Synth 8-3332] Sequential element (RF_FunSel_reg[0]) is unused and will be removed from module CPUSystem.
+WARNING: [Synth 8-3332] Sequential element (DestReg_reg[0]) is unused and will be removed from module CPUSystem.
+WARNING: [Synth 8-3332] Sequential element (ALU_FunSel_reg[4]) is unused and will be removed from module CPUSystem.
+WARNING: [Synth 8-3332] Sequential element (ALU_FunSel_reg[3]) is unused and will be removed from module CPUSystem.
+WARNING: [Synth 8-3332] Sequential element (ALU_FunSel_reg[2]) is unused and will be removed from module CPUSystem.
+WARNING: [Synth 8-3332] Sequential element (ALU_FunSel_reg[1]) is unused and will be removed from module CPUSystem.
+WARNING: [Synth 8-3332] Sequential element (ALU_FunSel_reg[0]) is unused and will be removed from module CPUSystem.
+WARNING: [Synth 8-3332] Sequential element (ARF_OutCSel_reg[1]) is unused and will be removed from module CPUSystem.
+WARNING: [Synth 8-3332] Sequential element (ARF_OutCSel_reg[0]) is unused and will be removed from module CPUSystem.
+WARNING: [Synth 8-3332] Sequential element (ARF_OutDSel_reg[1]) is unused and will be removed from module CPUSystem.
+WARNING: [Synth 8-3332] Sequential element (ARF_OutDSel_reg[0]) is unused and will be removed from module CPUSystem.
+WARNING: [Synth 8-3332] Sequential element (ARF_FunSel_reg[1]) is unused and will be removed from module CPUSystem.
+WARNING: [Synth 8-3332] Sequential element (ARF_FunSel_reg[0]) is unused and will be removed from module CPUSystem.
+WARNING: [Synth 8-3332] Sequential element (IR_LH_reg) is unused and will be removed from module CPUSystem.
+WARNING: [Synth 8-3332] Sequential element (MuxASel_reg[1]) is unused and will be removed from module CPUSystem.
+WARNING: [Synth 8-3332] Sequential element (MuxASel_reg[0]) is unused and will be removed from module CPUSystem.
+WARNING: [Synth 8-3332] Sequential element (MuxBSel_reg[1]) is unused and will be removed from module CPUSystem.
+WARNING: [Synth 8-3332] Sequential element (MuxBSel_reg[0]) is unused and will be removed from module CPUSystem.
+WARNING: [Synth 8-3332] Sequential element (MuxCSel_reg[1]) is unused and will be removed from module CPUSystem.
+WARNING: [Synth 8-3332] Sequential element (MuxCSel_reg[0]) is unused and will be removed from module CPUSystem.
+WARNING: [Synth 8-3332] Sequential element (DR_FunSel_reg[1]) is unused and will be removed from module CPUSystem.
+WARNING: [Synth 8-3332] Sequential element (DR_FunSel_reg[0]) is unused and will be removed from module CPUSystem.
+WARNING: [Synth 8-3332] Sequential element (MuxDSel_reg) is unused and will be removed from module CPUSystem.
+WARNING: [Synth 8-3332] Sequential element (SrcReg2_reg[2]) is unused and will be removed from module CPUSystem.
+WARNING: [Synth 8-3332] Sequential element (SrcReg2_reg[1]) is unused and will be removed from module CPUSystem.
+WARNING: [Synth 8-3332] Sequential element (SrcReg2_reg[0]) is unused and will be removed from module CPUSystem.
+WARNING: [Synth 8-3332] Sequential element (RegSel_reg[1]) is unused and will be removed from module CPUSystem.
+WARNING: [Synth 8-3332] Sequential element (RegSel_reg[0]) is unused and will be removed from module CPUSystem.
+---------------------------------------------------------------------------------
+Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:00:13 ; elapsed = 00:00:11 . Memory (MB): peak = 1982.207 ; gain = 578.699 ; free physical = 148 ; free virtual = 1482
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+
+ROM: Preliminary Mapping Report
++--------------------+------------+---------------+----------------+
+|Module Name         | RTL Object | Depth x Width | Implemented As | 
++--------------------+------------+---------------+----------------+
+|ArithmeticLogicUnit | C          | 32x1          | LUT            | 
+|ArithmeticLogicUnit | C          | 32x1          | LUT            | 
++--------------------+------------+---------------+----------------+
+
+---------------------------------------------------------------------------------
+Finished ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+No constraint files found.
+---------------------------------------------------------------------------------
+Start Timing Optimization
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Timing Optimization : Time (s): cpu = 00:00:13 ; elapsed = 00:00:11 . Memory (MB): peak = 1992.113 ; gain = 588.605 ; free physical = 142 ; free virtual = 1477
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Technology Mapping
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Technology Mapping : Time (s): cpu = 00:00:13 ; elapsed = 00:00:12 . Memory (MB): peak = 1992.113 ; gain = 588.605 ; free physical = 134 ; free virtual = 1469
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Flattening Before IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Flattening Before IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished IO Insertion : Time (s): cpu = 00:00:15 ; elapsed = 00:00:14 . Memory (MB): peak = 2127.926 ; gain = 724.418 ; free physical = 146 ; free virtual = 1367
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Instances
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Instances : Time (s): cpu = 00:00:15 ; elapsed = 00:00:14 . Memory (MB): peak = 2127.926 ; gain = 724.418 ; free physical = 146 ; free virtual = 1367
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Rebuilding User Hierarchy
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Rebuilding User Hierarchy : Time (s): cpu = 00:00:15 ; elapsed = 00:00:14 . Memory (MB): peak = 2127.926 ; gain = 724.418 ; free physical = 146 ; free virtual = 1367
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Ports
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Ports : Time (s): cpu = 00:00:15 ; elapsed = 00:00:14 . Memory (MB): peak = 2127.926 ; gain = 724.418 ; free physical = 146 ; free virtual = 1367
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Handling Custom Attributes
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:15 ; elapsed = 00:00:14 . Memory (MB): peak = 2127.926 ; gain = 724.418 ; free physical = 146 ; free virtual = 1367
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Nets
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Nets : Time (s): cpu = 00:00:15 ; elapsed = 00:00:14 . Memory (MB): peak = 2127.926 ; gain = 724.418 ; free physical = 146 ; free virtual = 1367
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Writing Synthesis Report
+---------------------------------------------------------------------------------
+
+Report BlackBoxes: 
++-+--------------+----------+
+| |BlackBox name |Instances |
++-+--------------+----------+
++-+--------------+----------+
+
+Report Cell Usage: 
++------+-----+------+
+|      |Cell |Count |
++------+-----+------+
+|1     |BUFG |     1|
+|2     |LUT1 |     1|
+|3     |FDCE |    12|
+|4     |FDPE |     1|
+|5     |IBUF |     2|
+|6     |OBUF |    12|
++------+-----+------+
+
+Report Instance Areas: 
++------+---------+-------+------+
+|      |Instance |Module |Cells |
++------+---------+-------+------+
+|1     |top      |       |    29|
++------+---------+-------+------+
+---------------------------------------------------------------------------------
+Finished Writing Synthesis Report : Time (s): cpu = 00:00:15 ; elapsed = 00:00:14 . Memory (MB): peak = 2127.926 ; gain = 724.418 ; free physical = 146 ; free virtual = 1367
+---------------------------------------------------------------------------------
+Synthesis finished with 0 errors, 3 critical warnings and 96 warnings.
+Synthesis Optimization Runtime : Time (s): cpu = 00:00:15 ; elapsed = 00:00:14 . Memory (MB): peak = 2127.926 ; gain = 724.418 ; free physical = 146 ; free virtual = 1368
+Synthesis Optimization Complete : Time (s): cpu = 00:00:15 ; elapsed = 00:00:14 . Memory (MB): peak = 2127.934 ; gain = 724.418 ; free physical = 142 ; free virtual = 1365
+INFO: [Project 1-571] Translating synthesized netlist
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.01 . Memory (MB): peak = 2141.801 ; gain = 0.000 ; free physical = 136 ; free virtual = 1342
+INFO: [Project 1-570] Preparing netlist for logic optimization
+INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2232.426 ; gain = 0.000 ; free physical = 194 ; free virtual = 1415
+INFO: [Project 1-111] Unisim Transformation Summary:
+No Unisim elements were transformed.
+
+Synth Design complete | Checksum: ad95a6e4
+INFO: [Common 17-83] Releasing license: Synthesis
+36 Infos, 96 Warnings, 3 Critical Warnings and 0 Errors encountered.
+synth_design completed successfully
+synth_design: Time (s): cpu = 00:00:22 ; elapsed = 00:00:18 . Memory (MB): peak = 2232.426 ; gain = 836.922 ; free physical = 194 ; free virtual = 1416
+INFO: [Common 17-2834] synth_design peak Physical Memory [PSS] (MB): overall = 1487.141; main = 1487.141; forked = 271.504
+INFO: [Common 17-2834] synth_design peak Virtual Memory [VSS] (MB): overall = 2897.938; main = 2232.430; forked = 915.727
+INFO: [runtcl-6] Synthesis results are not added to the cache due to CRITICAL_WARNING
+Write ShapeDB Complete: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2256.438 ; gain = 0.000 ; free physical = 194 ; free virtual = 1417
+INFO: [Common 17-1381] The checkpoint '/home/sabyr/Documents/comp_org/hw2_gui/project_1.runs/synth_1/CPUSystem.dcp' has been generated.
+INFO: [Vivado 12-24828] Executing command : report_utilization -file CPUSystem_utilization_synth.rpt -pb CPUSystem_utilization_synth.pb
+INFO: [Common 17-206] Exiting Vivado at Sun Aug 10 14:52:02 2025...

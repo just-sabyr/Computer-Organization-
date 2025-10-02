@@ -1,0 +1,11 @@
+\section{MATERIALS AND METHODS [40 points]}
+
+All of the modules were designed using VHDL in a manner that supports reusability. Latch updates for any register happen only at posedge. 
+
+
+
+\subsection{16-bit Register}
+A generic 16-bit Register with enable (E) and FunSel[1:0] (Function Select) control signals. Using two bits for FunSel allows \text{2^2 = 4} functions and Retain Value (the fifth function) is achieved via setting enable to 0. The functions are Retain Value, Decrement, Increment, Load, Clear. Supports parallel 16-bit input load.
+
+\subsection{32-bit Register}
+A generic 32-bit Register with enable (E) and FunSel[2:0] (Function Select) control signals and 32-bit input line (I). A longer bit length for FunSel allows for four more functions in addition to 16-bit Register equivalents (using 32-bit version). The new functions are Load I[7:0], Load I[15:0], 8-bit LSL Load I[7:0], 16-bit Sign Extend input Load I[15:0]. For the Load operations if loading sub parts of I is needed then the input is prefixed with 0s.

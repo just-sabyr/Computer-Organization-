@@ -1,0 +1,61 @@
+#-----------------------------------------------------------
+# xsim v2024.2 (64-bit)
+# SW Build 5239630 on Fri Nov 08 22:34:34 MST 2024
+# IP Build 5239520 on Sun Nov 10 16:12:51 MST 2024
+# SharedData Build 5239561 on Fri Nov 08 14:39:27 MST 2024
+# Start of session at: Sun Aug 10 18:33:39 2025
+# Process ID         : 11477
+# Current directory  : /home/sabyr/Documents/comp_org/hw2/ExampleSubmission/Simulation_Files
+# Command line       : xsim -mode tcl -source {xsim.dir/cpusyssim/xsim_script.tcl}
+# Log file           : /home/sabyr/Documents/comp_org/hw2/ExampleSubmission/Simulation_Files/xsim.log
+# Journal file       : /home/sabyr/Documents/comp_org/hw2/ExampleSubmission/Simulation_Files/xsim.jou
+# Running On         : ASUS
+# Platform           : Ubuntu
+# Operating System   : Ubuntu 22.04.5 LTS
+# Processor Detail   : 11th Gen Intel(R) Core(TM) i5-1135G7 @ 2.40GHz
+# CPU Frequency      : 1215.431 MHz
+# CPU Physical cores : 4
+# CPU Logical cores  : 8
+# Host memory        : 8008 MB
+# Swap memory        : 2147 MB
+# Total Virtual      : 10155 MB
+# Available Virtual  : 6192 MB
+#-----------------------------------------------------------
+source xsim.dir/cpusyssim/xsim_script.tcl
+# xsim {cpusyssim} -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+------------------------------------
+CPUSystem Simulation Started
+[FAIL] Test No: 71, Component: IROut, Actual Value: 0x00000000, Expected Value: 0x00000052
+[FAIL] Test No: 71, Component: PC, Actual Value: 0x00000000, Expected Value: 0x00000052
+[PASS] Test No: 71, Component: SP, Actual Value: 0x000000ff, Expected Value: 0x000000ff
+[PASS] Test No: 71, Component: AR, Actual Value: 0x00000057, Expected Value: 0x00000057
+[PASS] Test No: 71, Component: MEM[ADDRESS], Actual Value: 0x00000000, Expected Value: 0x00000000
+[PASS] Test No: 71, Component: MEM[ADDRESS], Actual Value: 0x00000000, Expected Value: 0x00000000
+[PASS] Test No: 71, Component: MEM[ADDRESS], Actual Value: 0x00000000, Expected Value: 0x00000000
+[PASS] Test No: 71, Component: MEM[ADDRESS], Actual Value: 0x00000018, Expected Value: 0x00000018
+[PASS] Test No: 71, Component: R1, Actual Value: 0x00000001, Expected Value: 0x00000001
+[PASS] Test No: 71, Component: R2, Actual Value: 0x00000018, Expected Value: 0x00000018
+[PASS] Test No: 71, Component: R3, Actual Value: 0x00000006, Expected Value: 0x00000006
+[PASS] Test No: 71, Component: R4, Actual Value: 0x00000000, Expected Value: 0x00000000
+[PASS] Test No: 71, Component: MEM[SP], Actual Value: 0x00000000, Expected Value: 0x00000000
+[PASS] Test No: 71, Component: MEM[SP], Actual Value: 0x00000040, Expected Value: 0x00000040
+[PASS] Test No: 71, Component: MEM[SP], Actual Value: 0x00000000, Expected Value: 0x00000000
+[PASS] Test No: 71, Component: MEM[SP], Actual Value: 0x00000044, Expected Value: 0x00000044
+[PASS] Test No: 71, Component: MEM[SP], Actual Value: 0x00000000, Expected Value: 0x00000000
+[PASS] Test No: 71, Component: MEM[SP], Actual Value: 0x00000040, Expected Value: 0x00000040
+[PASS] Test No: 71, Component: MEM[SP], Actual Value: 0x00000000, Expected Value: 0x00000000
+[PASS] Test No: 71, Component: MEM[SP], Actual Value: 0x00000044, Expected Value: 0x00000044
+[PASS] Test No: 71, Component: MEM[SP], Actual Value: 0x00000000, Expected Value: 0x00000000
+[PASS] Test No: 71, Component: MEM[SP], Actual Value: 0x00000040, Expected Value: 0x00000040
+[PASS] Test No: 71, Component: MEM[SP], Actual Value: 0x00000000, Expected Value: 0x00000000
+[PASS] Test No: 71, Component: MEM[SP], Actual Value: 0x00000044, Expected Value: 0x00000044
+[PASS] Test No: 71, Component: MEM[SP], Actual Value: 0x00000000, Expected Value: 0x00000000
+[PASS] Test No: 71, Component: MEM[SP], Actual Value: 0x0000002e, Expected Value: 0x0000002e
+CPUSystem Simulation Finished
+2 Test Failed
+24 Test Passed
+------------------------------------
+exit
+INFO: [Common 17-206] Exiting xsim at Sun Aug 10 18:33:42 2025...
